@@ -17,30 +17,20 @@ cuáles los ponen en riesgo, y qué conviene cambiar.
 [Informe-Tarea3-INF326.pdf](Informe-Tarea3-INF326.pdf), de 27 páginas. Es el archivo que se
 sube a Aula.
 
-## Qué encontramos
+## Resumen de la evaluación
 
-El sistema difunde eventos sísmicos de forma correcta y desacoplada. El problema es que fue
-diseñado como un sistema de distribución de eventos, no como uno *safety-critical* con un
-objetivo de disponibilidad de 99,9997 %. De las nueve decisiones que levantamos, seis deben
-reconsiderarse.
+Se documentan nueve decisiones de la arquitectura actual y nueve decisiones
+de mejora. La evaluación identifica decisiones adecuadas y riesgosas,
+puntos de sensibilidad y compromisos entre atributos de calidad.
 
-Tres resultados del análisis:
+Los principales riesgos analizados se relacionan con la concentración de
+componentes en el Warning Center, la dependencia del servicio HTTP para
+obtener información detallada y la falta de mecanismos explícitos de
+seguridad, redundancia y monitoreo en la descripción arquitectónica.
 
-- El objetivo de disponibilidad es inalcanzable por estructura. La cadena de alerta son cuatro
-  componentes en serie sin réplica. Para cumplir el 99,9997 % cada uno tendría que operar entre
-  13 y 609 años sin un solo fallo, según su MTTR. Con valores plausibles (99,9 % por componente)
-  el sistema rinde 35 horas de caída al año, es decir 1 331 veces el presupuesto de 95 segundos.
-- Replicar dentro del mismo sitio no sirve. Un acoplamiento de apenas 1 % entre réplicas (fallo
-  de causa común) multiplica por 11 la indisponibilidad y agota el presupuesto completo. En un
-  sistema de alerta sísmica el factor de causa común dominante es un sismo, y todo el plano
-  central está en un solo emplazamiento.
-- Hay zonas del país que ningún suscriptor cubre. Con cinco suscriptores y un radio de 500 km
-  quedan dos franjas descubiertas: Antofagasta (576 km al más cercano), Puerto Montt (516 km),
-  Castro (632 km) y Coyhaique (848 km). Lo produce el diseño y no un fallo, así que ninguna
-  mejora de disponibilidad lo corrige.
-
-La propuesta (ADR-10 a ADR-18) lleva la cadena crítica a 63 s de caída al año frente a los 95 s
-de presupuesto, y cubre los ocho escenarios de calidad.
+Las propuestas incluyen distribución geográfica, redundancia, eventos
+autocontenidos, controles de seguridad y monitoreo. Su justificación y
+sus limitaciones se desarrollan en el informe.
 
 ## Contenido del repositorio
 
