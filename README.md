@@ -63,8 +63,10 @@ editarlos a mano: los cambios van en `informe/plantilla.html`.
 
 ## Reconstruir el PDF
 
-Requiere Python 3 y Microsoft Edge o Google Chrome instalado (se usa su modo *headless* para
-imprimir). No hay dependencias que instalar.
+Requiere Python 3 y Microsoft Edge, Google Chrome o Chromium instalado (se usa su modo
+*headless* para imprimir). Funciona en Windows, macOS y Linux. No hay dependencias que instalar.
+Si el navegador está en una ruta no habitual, indíquela con la variable `NAVEGADOR`
+(por ejemplo `NAVEGADOR=/opt/chromium/chrome python build.py`).
 
 ```bash
 cd informe

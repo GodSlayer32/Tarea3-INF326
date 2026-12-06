@@ -3,12 +3,16 @@
 Pasos:
   1. Regenera las figuras SVG (figuras.py).
   2. Incrusta las SVG en plantilla.html -> informe.html.
-  3. Imprime informe.html a PDF con Microsoft Edge en modo headless.
+  3. Imprime informe.html a PDF con Edge, Chrome o Chromium en modo headless.
+
+El navegador se busca en las rutas habituales de Windows, macOS y Linux. Para usar
+otro, defina la variable de entorno NAVEGADOR con la ruta al ejecutable.
 
 Uso:  python build.py
 """
 
 import os
+import shutil
 import subprocess
 import sys
 
@@ -23,14 +27,39 @@ NAVEGADORES = [
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+]
+
+# Ejecutables que se buscan en el PATH (Linux, principalmente).
+NAVEGADORES_PATH = [
+    "google-chrome",
+    "google-chrome-stable",
+    "chromium",
+    "chromium-browser",
+    "microsoft-edge",
+    "microsoft-edge-stable",
 ]
 
 
 def buscar_navegador():
+    elegido = os.environ.get("NAVEGADOR")
+    if elegido:
+        if os.path.exists(elegido) or shutil.which(elegido):
+            return elegido
+        sys.exit("NAVEGADOR=%s no existe." % elegido)
     for ruta in NAVEGADORES:
         if os.path.exists(ruta):
             return ruta
-    sys.exit("No se encontro Microsoft Edge ni Google Chrome para generar el PDF.")
+    for nombre in NAVEGADORES_PATH:
+        ruta = shutil.which(nombre)
+        if ruta:
+            return ruta
+    sys.exit(
+        "No se encontro Edge, Chrome ni Chromium para generar el PDF.\n"
+        "Instale uno o indique la ruta con la variable de entorno NAVEGADOR."
+    )
 
 
 def main():
