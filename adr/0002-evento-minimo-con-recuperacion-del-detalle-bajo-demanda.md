@@ -6,7 +6,7 @@ La mayoría de los suscriptores descartará el evento por la regla de 500 km.
 
 ## Decisión
 
-Publicar sólo la información mínima; el suscriptor interesado pide el detalle a *Datos Sismos*
+Publicar solo la información mínima; el suscriptor interesado pide el detalle a *Datos Sismos*
 por HTTP.
 
 ## Status

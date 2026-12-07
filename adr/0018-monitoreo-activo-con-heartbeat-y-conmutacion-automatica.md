@@ -2,7 +2,7 @@
 
 ## Contexto
 
-R-09: el MTTR admisible (SP-02) está bajo cualquier reacción humana.
+R-09: el MTTR admisible (SP-02) está por debajo de cualquier reacción humana.
 
 ## Decisión
 

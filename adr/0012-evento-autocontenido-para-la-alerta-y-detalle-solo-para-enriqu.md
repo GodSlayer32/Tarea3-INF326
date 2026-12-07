@@ -1,4 +1,4 @@
-# ADR-12. Evento autocontenido para la alerta y detalle sólo para enriquecimiento
+# ADR-12. Evento autocontenido para la alerta y detalle solo para enriquecimiento
 
 ## Contexto
 

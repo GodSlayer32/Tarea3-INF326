@@ -20,7 +20,7 @@ Aceptada e implementada.
 
 ## Veredicto de la evaluación
 
-**aceptable.** La distribución es acertada; falla la cardinalidad y la cobertura (R-04, R-10).
+**aceptable.** La distribución es acertada; fallan la cardinalidad y la cobertura (R-04, R-10).
 
 ---
 

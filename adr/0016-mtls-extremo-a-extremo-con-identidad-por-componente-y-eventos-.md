@@ -6,7 +6,7 @@ R-07: cualquiera con acceso de red puede inyectar o leer eventos (SP-08).
 
 ## Decisión
 
-mTLS en todos los enlaces, identidad por componente, autorización de mínimo privilegio (sólo el
+mTLS en todos los enlaces, identidad por componente, autorización de mínimo privilegio (solo el
 notificador publica) y firma de cada evento en origen, verificada por el suscriptor.
 
 ## Status

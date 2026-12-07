@@ -138,20 +138,20 @@ implícita</em> (ADR-07 a ADR-09).</p>
   <tbody>
     <tr><td rowspan="2"><strong>C1</strong></td><td rowspan="2"><em>Safety-critical</em>: ningún sismo de
       interés sin alertar; ninguna alerta por un evento inexistente.</td>
-      <td><strong>E1</strong></td><td>Sismo a 120 km de una ciudad → la región lo reconoce y alerta en &lt; 2 s.</td></tr>
+      <td><strong>E1</strong></td><td>Sismo a 120&nbsp;km de una ciudad → la región lo reconoce y alerta en &lt; 2&nbsp;s.</td></tr>
     <tr><td><strong>E8</strong></td><td>Cae el servicio de detalle durante un sismo → la alerta se emite igual.</td></tr>
-    <tr><td rowspan="2"><strong>C2</strong></td><td rowspan="2">Uptime 99,9997 %: indisponibilidad no
-      planificada <em>U</em> ≤ 3,0 × 10<sup>−6</sup> (≈ 95 s/año).</td>
-      <td><strong>E3</strong></td><td>Un año de operación → caída no planificada ≤ 95 s.</td></tr>
-    <tr><td><strong>E7</strong></td><td>Un sismo daña el Warning Center → las demás regiones siguen alertadas; recuperación &lt; 10 s.</td></tr>
+    <tr><td rowspan="2"><strong>C2</strong></td><td rowspan="2">Uptime 99,9997&nbsp;%: indisponibilidad no
+      planificada <em>U</em> ≤ 3,0 × 10<sup>−6</sup> (≈ 95&nbsp;s/año).</td>
+      <td><strong>E3</strong></td><td>Un año de operación → caída no planificada ≤ 95&nbsp;s.</td></tr>
+    <tr><td><strong>E7</strong></td><td>Un sismo daña el Warning Center → las demás regiones siguen alertadas; recuperación &lt; 10&nbsp;s.</td></tr>
     <tr><td rowspan="2"><strong>C3</strong></td><td rowspan="2">Escalabilidad y tolerancia a fallos: agregar
       regiones sin rediseño; seguir alertando ante la caída de un componente.</td>
-      <td><strong>E2</strong></td><td>Falla cualquier instancia → sin alertas perdidas; conmutación automática &lt; 10 s.</td></tr>
-    <tr><td><strong>E6</strong></td><td>Se agregan 50 regiones → latencia dentro del 110 % de la actual.</td></tr>
+      <td><strong>E2</strong></td><td>Falla cualquier instancia → sin alertas perdidas; conmutación automática &lt; 10&nbsp;s.</td></tr>
+    <tr><td><strong>E6</strong></td><td>Se agregan 50 regiones → latencia dentro del 110&nbsp;% de la actual.</td></tr>
     <tr><td rowspan="2"><strong>C4</strong></td><td rowspan="2">Resistencia a ataques externos e internos:
-      sólo actores autenticados actúan; toda acción crítica es atribuible.</td>
-      <td><strong>E4</strong></td><td>Externo inyecta un sismo falso → 100 % de eventos no firmados descartados.</td></tr>
-    <tr><td><strong>E5</strong></td><td>Interno altera datos de un sismo → acción registrada y atribuida a una identidad.</td></tr>
+      solo actores autenticados actúan; toda acción crítica es atribuible.</td>
+      <td><strong>E4</strong></td><td>Un atacante externo inyecta un sismo falso → 100&nbsp;% de eventos no firmados descartados.</td></tr>
+    <tr><td><strong>E5</strong></td><td>Un usuario interno altera los datos de un sismo → acción registrada y atribuida a una identidad.</td></tr>
   </tbody>
 </table>
 
@@ -160,9 +160,9 @@ implícita</em> (ADR-07 a ADR-09).</p>
   <li><strong>Disponibilidad.</strong> La alerta exige cuatro elementos en serie (notificador,
   mensajería, suscriptor y, por ADR-02, el servicio de detalle), todos de instancia única. La tabla 2
   muestra que C2 es inalcanzable con esta estructura y que replicar dentro del mismo sitio no basta.</li>
-  <li><strong>Cobertura.</strong> Con las cinco coordenadas y el radio de 500 km (distancia
-  haversine) quedan zonas que ningún suscriptor cubre: Antofagasta (576 km de Arica), Puerto Montt
-  (516 km de Concepción), Castro (632 km) y Coyhaique (848 km de Punta Arenas). Es un falso negativo
+  <li><strong>Cobertura.</strong> Con las cinco coordenadas y el radio de 500&nbsp;km (distancia
+  haversine) quedan zonas que ningún suscriptor cubre: Antofagasta (576&nbsp;km de Arica), Puerto Montt
+  (516&nbsp;km de Concepción), Castro (632&nbsp;km) y Coyhaique (848&nbsp;km de Punta Arenas). Es un falso negativo
   de diseño: ninguna mejora de disponibilidad lo corrige.</li>
 </ul>
 
@@ -172,20 +172,20 @@ implícita</em> (ADR-07 a ADR-09).</p>
   <thead><tr><th style="width:33%">Magnitud</th><th style="width:36%">Cálculo</th><th>Resultado</th></tr></thead>
   <tbody>
     <tr><td>Presupuesto anual de caída</td>
-      <td><em>U</em> = 1 − 0,999997 = 3,0 × 10<sup>−6</sup>; × 8 760 h</td><td>94,6 s/año</td></tr>
+      <td><em>U</em> = 1 − 0,999997 = 3,0 × 10<sup>−6</sup>; × 8 760&nbsp;h</td><td>94,6&nbsp;s/año</td></tr>
     <tr><td>Presupuesto por componente (4 en serie)</td>
       <td><em>U</em> ≈ Σ<em>U<sub>i</sub></em> ⇒ 3,0 × 10<sup>−6</sup> / 4</td>
       <td><em>U<sub>i</sub></em> ≤ 7,5 × 10<sup>−7</sup></td></tr>
-    <tr><td>MTBF exigido con MTTR = 5 min</td><td>MTBF ≈ MTTR / <em>U<sub>i</sub></em></td>
-      <td>111 111 h (12,7 años)</td></tr>
-    <tr><td>MTBF exigido con MTTR = 1 h</td><td>MTBF ≈ MTTR / <em>U<sub>i</sub></em></td>
-      <td>1 333 333 h (152 años)</td></tr>
+    <tr><td>MTBF exigido con MTTR = 5&nbsp;min</td><td>MTBF ≈ MTTR / <em>U<sub>i</sub></em></td>
+      <td>111 111&nbsp;h (12,7&nbsp;años)</td></tr>
+    <tr><td>MTBF exigido con MTTR = 1&nbsp;h</td><td>MTBF ≈ MTTR / <em>U<sub>i</sub></em></td>
+      <td>1 333 333&nbsp;h (152&nbsp;años)</td></tr>
     <tr><td>MTTR tolerable con MTBF = 1 año</td><td>MTTR ≈ MTBF · <em>U<sub>i</sub></em></td>
-      <td>23,7 s</td></tr>
-    <tr><td>Cadena actual con <em>A<sub>i</sub></em> = 99,9 %</td>
-      <td><em>A</em> = 0,999<sup>4</sup> = 99,6006 %</td>
-      <td class="neg">≈ 35 h/año (1 331 × el presupuesto)</td></tr>
-    <tr><td>Par redundante en el mismo sitio (β = 1 %)</td>
+      <td>23,7&nbsp;s</td></tr>
+    <tr><td>Cadena actual con <em>A<sub>i</sub></em> = 99,9&nbsp;%</td>
+      <td><em>A</em> = 0,999<sup>4</sup> = 99,6006&nbsp;%</td>
+      <td class="neg">≈ 35&nbsp;h/año (1 331 × el presupuesto)</td></tr>
+    <tr><td>Par redundante en el mismo sitio (β = 1&nbsp;%)</td>
       <td><em>U</em> ≈ (1 − β)(10<sup>−3</sup>)<sup>2</sup> + β · 10<sup>−3</sup></td>
       <td class="neg">1,1 × 10<sup>−5</sup> (11 × peor que réplicas independientes)</td></tr>
   </tbody>
@@ -195,7 +195,7 @@ implícita</em> (ADR-07 a ADR-09).</p>
 <h2>3. Decisiones levantadas (ADR-01 a ADR-09)</h2>
 
 <p>ADR-01 a ADR-06 se leen directamente en el diagrama; ADR-07 a ADR-09 son implícitas (ausencias).
-<span class="pos">+</span> apoya, <span class="neg">−</span> pone en riesgo, <span class="neu">○</span> abierto.</p>
+<span class="pos">+</span> apoya, <span class="neg">−</span> pone en riesgo, <span class="neu">○</span> neutro o abierto.</p>
 
 <div class="adr ok">
   <h3><span class="id">ADR-01</span>Difusión de eventos mediante publish/subscribe con intermediario</h3>
@@ -223,9 +223,9 @@ implícita</em> (ADR-07 a ADR-09).</p>
   <h3><span class="id">ADR-02</span>Evento mínimo con recuperación del detalle bajo demanda</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>La mayoría de los suscriptores descartará el evento por la regla de 500 km.</dd>
+    <dd>La mayoría de los suscriptores descartará el evento por la regla de 500&nbsp;km.</dd>
     <dt>Decisión</dt>
-    <dd>Publicar sólo la información mínima; el suscriptor interesado pide el detalle a
+    <dd>Publicar solo la información mínima; el suscriptor interesado pide el detalle a
     <em>Datos Sismos</em> por HTTP.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
     <dt>Consecuencias</dt>
@@ -246,7 +246,7 @@ implícita</em> (ADR-07 a ADR-09).</p>
   <h3><span class="id">ADR-03</span>Filtrado del interés geográfico en el suscriptor</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>Alguien debe evaluar si el epicentro está a menos de 500 km.</dd>
+    <dd>Alguien debe evaluar si el epicentro está a menos de 500&nbsp;km.</dd>
     <dt>Decisión</dt>
     <dd>Todos reciben todos los eventos y cada suscriptor aplica la regla con su coordenada.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
@@ -255,7 +255,7 @@ implícita</em> (ADR-07 a ADR-09).</p>
       <li><span class="pos">+</span> Broker genérico; la región decide de forma autónoma.</li>
       <li><span class="neg">−</span> Regla replicada en cinco componentes: una divergencia produce un
       falso negativo silencioso (C1) y cambiar el radio exige cinco despliegues.</li>
-      <li><span class="neg">−</span> Cada nodo recibe el 100 % del tráfico; crece con <em>N</em> × eventos (C3).</li>
+      <li><span class="neg">−</span> Cada nodo recibe el 100&nbsp;% del tráfico; crece con <em>N</em> × eventos (C3).</li>
     </ul></dd>
     <dt>Veredicto</dt>
     <dd><span class="veredicto v-med">aceptable</span> Defendible, pero no debe ser la única barrera (R-03).</dd>
@@ -274,11 +274,10 @@ implícita</em> (ADR-07 a ADR-09).</p>
     <dd><ul>
       <li><span class="pos">+</span> Aísla fallos entre regiones (táctica de barreras, C3).</li>
       <li><span class="neg">−</span> Cada región es punto único de fallo para su población.</li>
-      <li><span class="neg">−</span> Cinco puntos fijos con radio de 500 km dejan zonas sin cobertura.</li>
+      <li><span class="neg">−</span> Cinco puntos fijos con radio de 500&nbsp;km dejan zonas sin cobertura.</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-med">aceptable</span> La distribución es acertada; falla la
-    cardinalidad y la cobertura (R-04, R-10).</dd>
+    <dd><span class="veredicto v-med">aceptable</span> La distribución es acertada; fallan la cardinalidad y la cobertura (R-04, R-10).</dd>
   </dl>
 </div>
 
@@ -346,7 +345,7 @@ implícita</em> (ADR-07 a ADR-09).</p>
   <h3><span class="id">ADR-08</span>Una sola instancia por componente, sin redundancia ni conmutación <span class="nota">(implícita)</span></h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>Se exige 99,9997 % de disponibilidad y tolerancia a fallos.</dd>
+    <dd>Se exige 99,9997&nbsp;% de disponibilidad y tolerancia a fallos.</dd>
     <dt>Decisión</dt>
     <dd>Una instancia por componente y un nodo por sitio; sin réplicas ni <em>failover</em>.</dd>
     <dt>Status</dt><dd>Aceptada por omisión.</dd>
@@ -364,7 +363,7 @@ implícita</em> (ADR-07 a ADR-09).</p>
   <h3><span class="id">ADR-09</span>Ausencia de monitoreo, detección de fallos y auditoría <span class="nota">(implícita)</span></h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>El presupuesto de caída es ≈ 95 s/año y se teme al atacante interno.</dd>
+    <dd>El presupuesto de caída es ≈ 95&nbsp;s/año y se teme al atacante interno.</dd>
     <dt>Decisión</dt>
     <dd>No hay monitor, <em>heartbeat</em>, <em>watchdog</em> ni registro de auditoría.</dd>
     <dt>Status</dt><dd>Aceptada por omisión.</dd>
@@ -423,7 +422,7 @@ implícita</em> (ADR-07 a ADR-09).</p>
   </tbody>
 </table>
 
-<p><strong>Decisiones adecuadas (no-riesgos).</strong> (NR-01) El pub/sub de ADR-01 desacopla al
+<p><strong>Decisiones adecuadas (no riesgos).</strong> (NR-01) El pub/sub de ADR-01 desacopla al
 emisor de los receptores, condición para escalar regiones sin rediseño (E6). (NR-02) La distribución
 regional de ADR-04 aísla fallos entre regiones. (NR-03) La verificación local de ADR-03 protege a la
 región de errores de configuración central. (NR-04) Un evento de difusión pequeño (ADR-02) es correcto;
@@ -438,15 +437,15 @@ lo que falla es que no basta para alertar. La propuesta conserva los cuatro.</p>
       <td>Un sismo en el Warning Center deja al país sin alerta; además anula la independencia de cualquier réplica. Incumple E7.</td>
       <td class="c neg">Crítica</td></tr>
     <tr><td><strong>R-02</strong></td><td>Puntos únicos de fallo en serie</td><td>ADR-08, 01, 05</td>
-      <td>Cumplir C2 exigiría MTBF de décadas por componente; con 99,9 % c/u se obtienen ≈ 35 h/año de caída. Incumple E2 y E3.</td>
+      <td>Cumplir C2 exigiría un MTBF de 13 a 152&nbsp;años por componente; con 99,9&nbsp;% cada uno se obtienen ≈ 35&nbsp;h/año de caída. Incumple E2 y E3.</td>
       <td class="c neg">Crítica</td></tr>
     <tr><td><strong>R-01</strong></td><td>Servicio de detalle en la ruta crítica</td><td>ADR-02, 05</td>
-      <td>Un componente que sólo enriquece información impide emitir la alerta. Incumple E8.</td>
+      <td>Un componente que solo enriquece información impide emitir la alerta. Incumple E8.</td>
       <td class="c neg">Crítica</td></tr>
     <tr><td><strong>R-07</strong></td><td>Inyección de eventos falsos y escucha</td><td>ADR-07</td>
       <td>Sin autenticación ni firma, un atacante provoca una evacuación masiva. Incumple E4.</td>
       <td class="c neg">Crítica</td></tr>
-    <tr><td><strong>R-10</strong></td><td>Brechas de cobertura geográfica</td><td>ADR-04 + 500 km</td>
+    <tr><td><strong>R-10</strong></td><td>Brechas de cobertura geográfica</td><td>ADR-04 + radio de 500&nbsp;km</td>
       <td>Antofagasta, Puerto Montt, Castro y Coyhaique fuera de todo radio. Incumple E1 en esas zonas.</td>
       <td class="c neg">Alta</td></tr>
     <tr><td><strong>R-09</strong></td><td>MTTR humano y fallos silenciosos</td><td>ADR-09</td>
@@ -479,16 +478,16 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
     <th style="width:14%">Atributo</th><th>Efecto de su variación</th></tr></thead>
   <tbody>
     <tr><td><strong>SP-01</strong></td><td>Número de réplicas del broker</td><td>Disponibilidad</td>
-      <td>Con 99,9 % por instancia: <em>k</em> = 1 → <em>U</em> = 10<sup>−3</sup>; <em>k</em> = 2 →
+      <td>Con 99,9&nbsp;% por instancia: <em>k</em> = 1 → <em>U</em> = 10<sup>−3</sup>; <em>k</em> = 2 →
       10<sup>−6</sup>; <em>k</em> = 3 → 10<sup>−9</sup>. Mayor palanca sobre C2.</td></tr>
     <tr><td><strong>SP-02</strong></td><td>MTTR de la cadena</td><td>Disponibilidad</td>
-      <td>Con MTBF de un año el MTTR admisible es 23,7 s: obliga a recuperación automática.</td></tr>
+      <td>Con MTBF de un año el MTTR admisible es 23,7&nbsp;s: obliga a recuperación automática.</td></tr>
     <tr><td><strong>SP-03</strong></td><td>Independencia entre réplicas (β)</td><td>Disponibilidad, <em>safety</em></td>
-      <td>β = 1 % degrada un par redundante 11 veces; β = 10 %, 101 veces. Hace crítico a ADR-06.</td></tr>
+      <td>β = 1&nbsp;% degrada un par redundante 11 veces; β = 10&nbsp;%, 101 veces. Hace crítico a ADR-06.</td></tr>
     <tr><td><strong>SP-04</strong></td><td>Contenido del evento</td><td><em>Safety</em>, disponibilidad</td>
       <td>Decide si <em>Datos Sismos</em> está en la ruta crítica: incluir la magnitud cambia E8 de
       "sin alerta" a "alerta degradada".</td></tr>
-    <tr><td><strong>SP-05</strong></td><td>Radio de interés (500 km)</td><td><em>Safety</em>, rendimiento</td>
+    <tr><td><strong>SP-05</strong></td><td>Radio de interés (500&nbsp;km)</td><td><em>Safety</em>, rendimiento</td>
       <td>Menor radio: más zonas sin cobertura; mayor: más consultas y falsos positivos. Hoy está fijo en cinco componentes.</td></tr>
     <tr><td><strong>SP-06</strong></td><td>Número de suscriptores <em>N</em></td><td>Escalabilidad</td>
       <td><em>Fan-in</em> y tráfico descartado crecen linealmente con <em>N</em>.</td></tr>
@@ -498,8 +497,7 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
     <tr><td><strong>SP-08</strong></td><td>Autenticación en el bus</td><td>Seguridad, <em>safety</em></td>
       <td>Binario: o se verifica al publisher o cualquiera puede emitir una alerta.</td></tr>
     <tr><td><strong>TP-01</strong></td><td>Evento mínimo vs. autocontenido</td><td colspan="2">
-      Ancho de banda ↔ <em>safety</em> y latencia. Se resuelve a favor de <em>safety</em>: unos bytes
-      más valen menos que una alerta no emitida (ADR-12).</td></tr>
+      Ancho de banda ↔ <em>safety</em> y latencia. Se resuelve a favor de <em>safety</em>: unos bytes más cuestan menos que una alerta no emitida (ADR-12).</td></tr>
     <tr><td><strong>TP-02</strong></td><td>Filtro en suscriptor vs. en broker</td><td colspan="2">
       Simplicidad del broker ↔ tráfico y consistencia de la regla. Se adoptan ambos como doble barrera (ADR-15).</td></tr>
     <tr><td><strong>TP-03</strong></td><td>Seguridad del canal vs. latencia</td><td colspan="2">
@@ -571,7 +569,7 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
 </div>
 
 <div class="adr nueva">
-  <h3><span class="id">ADR-12</span>Evento autocontenido para la alerta y detalle sólo para enriquecimiento</h3>
+  <h3><span class="id">ADR-12</span>Evento autocontenido para la alerta y detalle solo para enriquecimiento</h3>
   <dl>
     <dt>Contexto</dt><dd>R-01: un componente accesorio bloquea la alerta (SP-04).</dd>
     <dt>Decisión</dt>
@@ -641,7 +639,7 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
   <dl>
     <dt>Contexto</dt><dd>R-07: cualquiera con acceso de red puede inyectar o leer eventos (SP-08).</dd>
     <dt>Decisión</dt>
-    <dd>mTLS en todos los enlaces, identidad por componente, autorización de mínimo privilegio (sólo el
+    <dd>mTLS en todos los enlaces, identidad por componente, autorización de mínimo privilegio (solo el
     notificador publica) y firma de cada evento en origen, verificada por el suscriptor.</dd>
     <dt>Status</dt><dd>Propuesta. Obsoleta ADR-07.</dd>
     <dt>Consecuencias</dt>
@@ -672,10 +670,10 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
 <div class="adr nueva">
   <h3><span class="id">ADR-18</span>Monitoreo activo con <em>heartbeat</em> y conmutación automática</h3>
   <dl>
-    <dt>Contexto</dt><dd>R-09: el MTTR admisible (SP-02) está bajo cualquier reacción humana.</dd>
+    <dt>Contexto</dt><dd>R-09: el MTTR admisible (SP-02) está por debajo de cualquier reacción humana.</dd>
     <dt>Decisión</dt>
     <dd>Monitor redundante con <em>heartbeat</em> y <em>ping/echo</em>; conmutación automática a la
-    réplica en &lt; 10 s; pruebas sintéticas periódicas para distinguir "sin sismos" de "caído".</dd>
+    réplica en &lt; 10&nbsp;s; pruebas sintéticas periódicas para distinguir "sin sismos" de "caído".</dd>
     <dt>Status</dt><dd>Propuesta. Obsoleta ADR-09.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
@@ -691,7 +689,7 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
     <th style="width:22%">Decisión obsoletada</th><th>Escenarios satisfechos</th></tr></thead>
   <tbody>
     <tr><td>R-06</td><td>ADR-11</td><td>ADR-06</td><td>E7</td></tr>
-    <tr><td>R-02, R-04</td><td>ADR-10, 11, 14, 18</td><td>ADR-08, cardinalidad de ADR-04</td><td>E2, E3</td></tr>
+    <tr><td>R-02, R-04</td><td>ADR-10, 11, 14, 18</td><td>ADR-08, ADR&#8209;04 (cardinalidad)</td><td>E2, E3</td></tr>
     <tr><td>R-01, R-05</td><td>ADR-12, 13</td><td>ADR-02, ADR-05</td><td>E6, E8</td></tr>
     <tr><td>R-07, R-08</td><td>ADR-16, 17</td><td>ADR-07, auditoría de ADR-09</td><td>E4, E5</td></tr>
     <tr><td>R-09</td><td>ADR-18</td><td>ADR-09</td><td>E2</td></tr>
@@ -701,9 +699,9 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
 
 <div class="caja verde">
   <p><strong>Disponibilidad de la propuesta.</strong> Con ADR-12 la cadena crítica tiene tres etapas.
-  Con instancias al 99,9 % y réplicas independientes (ADR-11): notificador ×2 → 10<sup>−6</sup>;
+  Con instancias al 99,9&nbsp;% y réplicas independientes (ADR-11): notificador ×2 → 10<sup>−6</sup>;
   mensajería ×3 → 10<sup>−9</sup>; suscriptor ×2 → 10<sup>−6</sup>. Total <em>U</em> ≈ 2,0 ×
-  10<sup>−6</sup> (99,9998 %, ≈ 63 s/año) frente a 95 s de presupuesto: cumple C2 con margen
+  10<sup>−6</sup> (99,9998&nbsp;%, ≈ 63&nbsp;s/año) frente a 95&nbsp;s de presupuesto: cumple C2 con margen
   estrecho, que depende de la independencia entre sitios y de la conmutación automática.</p>
 </div>
 
@@ -714,9 +712,9 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
 evento liviano), pero no fue diseñada como sistema <em>safety-critical</em>: de nueve decisiones,
 seis deben reconsiderarse. Los riesgos críticos son el sitio único (ADR-06), la instancia única
 (ADR-08), el servicio de detalle en la ruta crítica (ADR-02/05) y la ausencia de seguridad (ADR-07);
-con ellos C2 queda unas 1 300 veces fuera del objetivo. Los puntos de sensibilidad más influyentes son
+con ellos la caída esperada supera unas 1 300 veces el presupuesto de C2. Los puntos de sensibilidad más influyentes son
 la independencia entre réplicas (SP-03) y el contenido del evento (SP-04). Las nueve decisiones
-propuestas cierran los diez riesgos y llevan la disponibilidad a ≈ 63 s/año de caída. La cobertura de
+propuestas cierran los diez riesgos y llevan la disponibilidad a ≈ 63&nbsp;s/año de caída. La cobertura de
 Antofagasta, Puerto Montt, Castro y Coyhaique exige además nuevos suscriptores.</p>
 
 <!-- ======================= REFERENCIAS ======================= -->

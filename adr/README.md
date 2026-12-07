@@ -26,7 +26,7 @@ e indican, en su status, qué decisión vigente obsoletan.
 | --- | --- | --- |
 | [ADR-10](0010-cluster-de-mensajeria-replicado-con-quorum-sobre-tres-emplazam.md) | Clúster de mensajería replicado con quórum sobre tres emplazamientos | propuesta |
 | [ADR-11](0011-plano-central-activo-activo-en-dos-zonas-geograficas-distantes.md) | Plano central activo-activo en dos zonas geográficas distantes | propuesta |
-| [ADR-12](0012-evento-autocontenido-para-la-alerta-y-detalle-solo-para-enriqu.md) | Evento autocontenido para la alerta y detalle sólo para enriquecimiento | propuesta |
+| [ADR-12](0012-evento-autocontenido-para-la-alerta-y-detalle-solo-para-enriqu.md) | Evento autocontenido para la alerta y detalle solo para enriquecimiento | propuesta |
 | [ADR-13](0013-replica-local-de-solo-lectura-del-detalle-en-cada-nodo-regiona.md) | Réplica local de solo lectura del detalle en cada nodo regional | propuesta |
 | [ADR-14](0014-suscriptores-redundantes-por-region-con-deduplicacion-idempote.md) | Suscriptores redundantes por región con deduplicación idempotente | propuesta |
 | [ADR-15](0015-enrutamiento-geografico-en-el-broker-con-verificacion-local-y-.md) | Enrutamiento geográfico en el broker con verificación local y cobertura revisada | propuesta |
