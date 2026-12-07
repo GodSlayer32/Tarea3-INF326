@@ -146,17 +146,38 @@ implícita</em> (ADR-07 a ADR-09).</p>
 <p><strong>Dos hallazgos cuantitativos</strong> sustentan la evaluación:</p>
 <ul>
   <li><strong>Disponibilidad.</strong> La alerta exige cuatro elementos en serie (notificador,
-  mensajería, suscriptor y, por ADR-02, el servicio de detalle), cada uno de instancia única. Para
-  cumplir C2 cada uno necesitaría <em>U<sub>i</sub></em> ≤ 7,5 × 10<sup>−7</sup>, es decir, un MTBF de
-  13 años aun reparando en 5 minutos. Con valores plausibles (99,9 % por componente) la cadena rinde
-  ≈ 35 h de caída al año, unas 1 300 veces el presupuesto. Además, la redundancia sólo ayuda si las
-  réplicas son independientes: con un 1 % de fallos de causa común (mismo sitio) un par redundante
-  rinde 11 veces peor, lo que agota el presupuesto.</li>
+  mensajería, suscriptor y, por ADR-02, el servicio de detalle), todos de instancia única. La tabla 2
+  muestra que C2 es inalcanzable con esta estructura y que replicar dentro del mismo sitio no basta.</li>
   <li><strong>Cobertura.</strong> Con las cinco coordenadas y el radio de 500 km (distancia
   haversine) quedan zonas que ningún suscriptor cubre: Antofagasta (576 km de Arica), Puerto Montt
   (516 km de Concepción), Castro (632 km) y Coyhaique (848 km de Punta Arenas). Es un falso negativo
   de diseño: ninguna mejora de disponibilidad lo corrige.</li>
 </ul>
+
+<table>
+  <caption><strong>Tabla 2.</strong> Cálculo de disponibilidad de la arquitectura vigente
+  (<em>A</em> = MTBF / (MTBF + MTTR); fallos independientes salvo la fracción β de causa común).</caption>
+  <thead><tr><th style="width:33%">Magnitud</th><th style="width:36%">Cálculo</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Presupuesto anual de caída</td>
+      <td><em>U</em> = 1 − 0,999997 = 3,0 × 10<sup>−6</sup>; × 8 760 h</td><td>94,6 s/año</td></tr>
+    <tr><td>Presupuesto por componente (4 en serie)</td>
+      <td><em>U</em> ≈ Σ<em>U<sub>i</sub></em> ⇒ 3,0 × 10<sup>−6</sup> / 4</td>
+      <td><em>U<sub>i</sub></em> ≤ 7,5 × 10<sup>−7</sup></td></tr>
+    <tr><td>MTBF exigido con MTTR = 5 min</td><td>MTBF ≈ MTTR / <em>U<sub>i</sub></em></td>
+      <td>111 111 h (12,7 años)</td></tr>
+    <tr><td>MTBF exigido con MTTR = 1 h</td><td>MTBF ≈ MTTR / <em>U<sub>i</sub></em></td>
+      <td>1 333 333 h (152 años)</td></tr>
+    <tr><td>MTTR tolerable con MTBF = 1 año</td><td>MTTR ≈ MTBF · <em>U<sub>i</sub></em></td>
+      <td>23,7 s</td></tr>
+    <tr><td>Cadena actual con <em>A<sub>i</sub></em> = 99,9 %</td>
+      <td><em>A</em> = 0,999<sup>4</sup> = 99,6006 %</td>
+      <td class="neg">≈ 35 h/año (1 331 × el presupuesto)</td></tr>
+    <tr><td>Par redundante en el mismo sitio (β = 1 %)</td>
+      <td><em>U</em> ≈ (1 − β)(10<sup>−3</sup>)<sup>2</sup> + β · 10<sup>−3</sup></td>
+      <td class="neg">1,1 × 10<sup>−5</sup> (11 × peor que réplicas independientes)</td></tr>
+  </tbody>
+</table>
 
 <!-- ======================= 3 ======================= -->
 <h2>3. Decisiones levantadas (ADR-01 a ADR-09)</h2>
@@ -352,7 +373,7 @@ implícita</em> (ADR-07 a ADR-09).</p>
 <h2>4. Decisiones adecuadas y decisiones riesgosas</h2>
 
 <table>
-  <caption><strong>Tabla 2.</strong> Efecto de cada decisión sobre los <em>concerns</em>
+  <caption><strong>Tabla 3.</strong> Efecto de cada decisión sobre los <em>concerns</em>
   (<span class="pos">+</span> apoya · <span class="neu">○</span> neutro · <span class="neg">−</span> pone en riesgo).</caption>
   <thead><tr>
     <th style="width:9%">Decisión</th><th style="width:38%">Enunciado</th>
@@ -397,7 +418,7 @@ región de errores de configuración central. (NR-04) Un evento de difusión peq
 lo que falla es que no basta para alertar. La propuesta conserva los cuatro.</p>
 
 <table>
-  <caption><strong>Tabla 3.</strong> Riesgos identificados, ordenados por severidad.</caption>
+  <caption><strong>Tabla 4.</strong> Riesgos identificados, ordenados por severidad.</caption>
   <thead><tr><th style="width:6%">ID</th><th style="width:27%">Riesgo</th><th style="width:13%">Origen</th>
     <th>Justificación</th><th style="width:8%" class="c">Sev.</th></tr></thead>
   <tbody>
@@ -441,7 +462,7 @@ lo que falla es que no basta para alertar. La propuesta conserva los cuatro.</p>
 un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en direcciones opuestas.</p>
 
 <table>
-  <caption><strong>Tabla 4.</strong> Puntos de sensibilidad (SP) y de <em>trade-off</em> (TP).</caption>
+  <caption><strong>Tabla 5.</strong> Puntos de sensibilidad (SP) y de <em>trade-off</em> (TP).</caption>
   <thead><tr><th style="width:7%">ID</th><th style="width:24%">Parámetro</th>
     <th style="width:14%">Atributo</th><th>Efecto de su variación</th></tr></thead>
   <tbody>
@@ -637,7 +658,7 @@ un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en di
 </div>
 
 <table>
-  <caption><strong>Tabla 5.</strong> Cierre de riesgos por la propuesta.</caption>
+  <caption><strong>Tabla 6.</strong> Cierre de riesgos por la propuesta.</caption>
   <thead><tr><th style="width:12%">Riesgo</th><th style="width:30%">Decisiones que lo cierran</th>
     <th style="width:22%">Decisión obsoletada</th><th>Escenarios satisfechos</th></tr></thead>
   <tbody>

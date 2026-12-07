@@ -43,7 +43,7 @@ sus limitaciones se desarrollan en el informe.
 │   └── 0010..0018-*.md            <- decisiones propuestas
 └── informe/                       <- fuentes del informe
     ├── plantilla.html             <- texto del informe
-    ├── figuras.py                 <- genera las tres figuras SVG
+    ├── figuras.py                 <- genera las figuras SVG
     ├── exportar_adrs.py           <- deriva adr/*.md desde el informe
     └── build.py                   <- arma el HTML e imprime el PDF
 ```
