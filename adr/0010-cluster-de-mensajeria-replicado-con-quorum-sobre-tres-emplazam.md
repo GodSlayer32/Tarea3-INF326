@@ -2,31 +2,21 @@
 
 ## Contexto
 
-El broker es un punto único de fallo en serie (R-02) y SP-01 muestra que cada réplica mejora su
-indisponibilidad en tres órdenes de magnitud.
+Broker de instancia única (R-02, SP-01) y entrega indefinida (SP-07).
 
 ## Decisión
 
-Desplegar el *Messaging System* como un clúster de tres nodos repartidos en tres emplazamientos
-distintos, con colas replicadas y persistentes, y escritura confirmada por quórum (2 de 3).
-Fijar explícitamente la semántica de entrega en *at-least-once*, que SP-07 señalaba como
-indefinida.
+Clúster de tres nodos en tres sitios, colas persistentes y replicadas, escritura por quórum (2
+de 3) y entrega *at-least-once*.
 
 ## Status
 
-Propuesta. Obsoleta la realización de instancia única de ADR-01; ADR-01 se mantiene vigente en
-cuanto al patrón.
+Propuesta. Reemplaza la realización de instancia única de ADR-01 (el patrón se mantiene).
 
 ## Consecuencias
 
-- **(+)** *U*_etapa = 10^−9 con réplicas al 99,9 %, dentro del presupuesto con holgura. Cierra
-  parcialmente R-02.
-- **(+)** La persistencia elimina la pérdida silenciosa de alertas en un reinicio, y resuelve
-  SP-07 en favor de C1.
-- **(−)** *At-least-once* introduce duplicados, que obligan a idempotencia en el consumidor
-  (resuelto por ADR-14).
-- **(−)** La confirmación por quórum agrega latencia de red entre sitios y triplica el costo de
-  infraestructura del bus.
+- **(+)** *U* de la etapa ≈ 10^−9; no se pierden alertas en un reinicio.
+- **(−)** Duplicados (resueltos por ADR-14), latencia entre sitios y triple costo.
 
 ## Veredicto de la evaluación
 

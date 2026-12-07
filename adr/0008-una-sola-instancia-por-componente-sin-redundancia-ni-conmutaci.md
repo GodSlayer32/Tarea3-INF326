@@ -2,13 +2,11 @@
 
 ## Contexto
 
-El objetivo de disponibilidad es 99,9997 % y se declara expectativa de tolerancia a fallos.
+Se exige 99,9997 % de disponibilidad y tolerancia a fallos.
 
 ## Decisión
 
-El diagrama representa exactamente una instancia de cada componente y un nodo por emplazamiento.
-No se representan réplicas, repuestos (*hot*, *warm* o *cold spares*) ni mecanismos de
-conmutación.
+Una instancia por componente y un nodo por sitio; sin réplicas ni *failover*.
 
 ## Status
 
@@ -16,18 +14,12 @@ Aceptada por omisión.
 
 ## Consecuencias
 
-- **(−)** La cadena de alerta es una serie de puntos únicos de fallo. Por §5.2 el objetivo C2
-  exige MTBF del orden de décadas por componente: es inalcanzable.
-- **(−)** No hay tolerancia a fallos en ningún sentido operativo: la caída de cualquier elemento
-  detiene su parte del servicio. Incumple E2 y C3.
-- **(−)** Tampoco hay margen para mantenimiento no disruptivo. Aunque el enunciado excluye el
-  mantenimiento del cómputo de *uptime*, cada ventana es un intervalo en que el país queda sin
-  alerta temprana, lo que es inaceptable bajo C1.
+- **(−)** Cadena de puntos únicos de fallo en serie: C2 es inalcanzable (§2).
+- **(−)** Sin tolerancia a fallos ni mantenimiento sin corte (E2, C3).
 
 ## Veredicto de la evaluación
 
-**debe reconsiderarse.** Origina R-02, el riesgo que bloquea aritméticamente el cumplimiento de
-C2.
+**debe reconsiderarse.** Bloquea aritméticamente C2 (R-02).
 
 ---
 

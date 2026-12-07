@@ -76,9 +76,8 @@ def main():
         html = fh.read()
     for clave, contenido in svgs.items():
         marca = "{{%s}}" % clave
-        if marca not in html:
-            sys.exit("La plantilla no contiene el marcador %s" % marca)
-        html = html.replace(marca, contenido)
+        if marca in html:
+            html = html.replace(marca, contenido)
     destino_html = os.path.join(AQUI, "informe.html")
     with open(destino_html, "w", encoding="utf-8") as fh:
         fh.write(html)

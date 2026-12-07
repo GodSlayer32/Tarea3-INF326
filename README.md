@@ -14,7 +14,7 @@ cuáles los ponen en riesgo, y qué conviene cambiar.
 
 ## Entregable
 
-[Informe-Tarea3-INF326.pdf](Informe-Tarea3-INF326.pdf), de 27 páginas. Es el archivo que se
+[Informe-Tarea3-INF326.pdf](Informe-Tarea3-INF326.pdf), de 9 páginas. Es el archivo que se
 sube a Aula.
 
 ## Resumen de la evaluación
@@ -75,4 +75,4 @@ reconsiderarse*.
 Por indicación del enunciado no se hacen supuestos más allá del diagrama de despliegue. Cuando
 el diagrama no representa un mecanismo, el informe no asume que exista ni que esté prohibido:
 registra que no hay evidencia arquitectónica de él y lo levanta como *decisión implícita*
-(ADR-07, ADR-08 y ADR-09). La regla está explicada en la sección 1.2 del informe.
+(ADR-07, ADR-08 y ADR-09). La regla está explicada en la sección 1 del informe.

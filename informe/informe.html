@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Evaluación de la arquitectura del sistema de alerta temprana de sismos · Tarea 3 INF326</title>
 <style>
-  @page { size: letter; margin: 20mm 18mm 18mm 18mm; }
+  @page { size: letter; margin: 16mm 17mm 16mm 17mm; }
 
   :root{
     --tinta:#1a1a1a; --gris:#5b6168; --linea:#d7d9dd; --suave:#f6f7f8;
@@ -12,184 +12,102 @@
     --medio:#8a6100; --medio-bg:#fdf4e3;
   }
 
-  html{ font-size:10.5pt; }
+  html{ font-size:10pt; }
   body{
     font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
-    color:var(--tinta); line-height:1.5; margin:0;
+    color:var(--tinta); line-height:1.42; margin:0;
     text-align:justify; hyphens:auto;
   }
 
   h1,h2,h3,h4,.sans{ font-family:"Segoe UI",Calibri,Arial,sans-serif; text-align:left; hyphens:none; }
-  h2{ font-size:14pt; margin:1.35em 0 .45em; padding-bottom:.25em; border-bottom:1.5px solid var(--tinta); break-after:avoid; }
-  h3{ font-size:11.5pt; margin:1.3em 0 .35em; break-after:avoid; }
-  h4{ font-size:10pt; margin:1em 0 .3em; color:var(--gris); text-transform:uppercase; letter-spacing:.04em; break-after:avoid; }
-  p{ margin:.45em 0; }
-  ul,ol{ margin:.4em 0 .6em; padding-left:1.25em; }
-  li{ margin:.18em 0; }
-  code,.mono{ font-family:Consolas,"Courier New",monospace; font-size:.9em; background:var(--suave); padding:.05em .3em; border-radius:2px; }
+  h2{ font-size:13pt; margin:1.1em 0 .4em; padding-bottom:.2em; border-bottom:1.5px solid var(--tinta); break-after:avoid; }
+  h3{ font-size:11pt; margin:1em 0 .3em; break-after:avoid; }
+  p{ margin:.4em 0; }
+  ul,ol{ margin:.3em 0 .5em; padding-left:1.25em; }
+  li{ margin:.12em 0; }
 
-  /* ---------- portada ---------- */
-  .portada{ height:234mm; display:flex; flex-direction:column; justify-content:center; break-after:page; text-align:left; }
-  .portada .kicker{ font-family:"Segoe UI",sans-serif; font-size:10pt; letter-spacing:.14em; text-transform:uppercase; color:var(--gris); }
-  .portada h1{ font-size:25pt; line-height:1.18; margin:.5em 0 .3em; font-weight:600; }
-  .portada .sub{ font-size:12.5pt; color:var(--gris); font-style:italic; margin-bottom:2.2em; }
-  .portada .regla{ height:3px; background:var(--tinta); width:70px; margin:0 0 1.6em; }
-  .portada table{ width:auto; font-size:10pt; }
-  .portada td{ border:0; padding:.18em 1.6em .18em 0; }
-  .portada .pie{ margin-top:auto; font-size:9.5pt; color:var(--gris); }
+  /* ---------- encabezado ---------- */
+  .encabezado{ margin:0 0 1.2em; padding-bottom:.8em; border-bottom:3px solid var(--tinta); text-align:left; }
+  .encabezado .kicker{ font-family:"Segoe UI",sans-serif; font-size:8.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--gris); }
+  .encabezado h1{ font-size:18pt; line-height:1.2; margin:.3em 0 .35em; font-weight:600; }
+  .encabezado .meta{ font-family:"Segoe UI",sans-serif; font-size:9pt; color:var(--gris); }
+  .encabezado .meta strong{ color:var(--tinta); font-weight:600; }
 
   /* ---------- tablas ---------- */
-  table{ width:100%; border-collapse:collapse; margin:.7em 0 1em; font-size:8.8pt;
+  table{ width:100%; border-collapse:collapse; margin:.6em 0 .9em; font-size:8.6pt;
          font-family:"Segoe UI",Calibri,Arial,sans-serif; text-align:left; }
   th{ background:var(--suave); font-weight:600; border-bottom:1.3px solid var(--tinta); }
-  th,td{ border-bottom:1px solid var(--linea); padding:.42em .55em; vertical-align:top; }
+  th,td{ border-bottom:1px solid var(--linea); padding:.34em .5em; vertical-align:top; }
   td.c,th.c{ text-align:center; }
-  td.num{ text-align:right; font-variant-numeric:tabular-nums; }
-  caption{ caption-side:bottom; font-size:8.5pt; color:var(--gris); text-align:left; padding-top:.45em; font-family:"Segoe UI",sans-serif; }
+  caption{ caption-side:bottom; font-size:8.3pt; color:var(--gris); text-align:left; padding-top:.4em; font-family:"Segoe UI",sans-serif; }
   thead{ display:table-header-group; }
   tr{ break-inside:avoid; }
 
   /* ---------- ADR ---------- */
-  .adr{ border:1px solid var(--linea); border-left:3.5px solid var(--gris); padding:.6em .85em .7em;
-        margin:.9em 0; break-inside:avoid; background:#fff; }
+  .adr{ border:1px solid var(--linea); border-left:3.5px solid var(--gris); padding:.45em .8em .5em;
+        margin:.6em 0; break-inside:avoid; background:#fff; }
   .adr.riesgo{ border-left-color:var(--riesgo); }
   .adr.ok{ border-left-color:var(--bien); }
   .adr.medio{ border-left-color:var(--medio); }
   .adr.nueva{ border-left-color:var(--bien); background:#fcfdfc; }
-  .adr h3{ margin:0 0 .4em; font-size:10.5pt; }
-  .adr h3 .id{ font-family:Consolas,monospace; font-size:9.5pt; color:var(--gris); margin-right:.5em; }
-  .adr dl{ margin:0; }
-  .adr dt{ font-family:"Segoe UI",sans-serif; font-size:8.5pt; font-weight:600; text-transform:uppercase;
-           letter-spacing:.03em; color:var(--gris); margin-top:.45em; }
-  .adr dd{ margin:.1em 0 0; font-size:9.6pt; }
-  .adr dd ul{ margin:.15em 0 0; padding-left:1.1em; }
-  .veredicto{ display:inline-block; font-family:"Segoe UI",sans-serif; font-size:8pt; font-weight:600;
-              padding:.12em .5em; border-radius:3px; vertical-align:middle; }
+  .adr h3{ margin:0 0 .25em; font-size:10pt; }
+  .adr h3 .id{ font-family:Consolas,monospace; font-size:9pt; color:var(--gris); margin-right:.5em; }
+  .adr dl{ margin:0; display:grid; grid-template-columns:7.4em 1fr; column-gap:.6em; }
+  .adr dt{ font-family:"Segoe UI",sans-serif; font-size:7.8pt; font-weight:600; text-transform:uppercase;
+           letter-spacing:.02em; color:var(--gris); margin-top:.28em; hyphens:none; text-align:left; }
+  .adr dd{ margin:.2em 0 0; font-size:9.2pt; }
+  .adr dd ul{ margin:0; padding-left:1.05em; }
+  .veredicto{ display:inline-block; font-family:"Segoe UI",sans-serif; font-size:7.8pt; font-weight:600;
+              padding:.1em .45em; border-radius:3px; vertical-align:middle; }
   .v-ok{ background:var(--bien-bg); color:var(--bien); }
   .v-med{ background:var(--medio-bg); color:var(--medio); }
   .v-mal{ background:var(--riesgo-bg); color:var(--riesgo); }
 
   /* ---------- utilidades ---------- */
-  .fig{ margin:.9em 0 1.1em; break-inside:avoid; }
-  .fig.chica svg{ max-height:88mm; }
+  .fig{ margin:.7em 0 .9em; break-inside:avoid; }
+  .fig.chica svg{ max-height:72mm; }
   .fig svg{ display:block; width:100%; height:auto; }
-  .fig .pie{ font-size:8.5pt; color:var(--gris); font-family:"Segoe UI",sans-serif;
-             text-align:left; padding-top:.5em; border-top:1px solid var(--linea); margin-top:.4em; }
-  .caja{ background:var(--suave); border:1px solid var(--linea); padding:.6em .85em; margin:.8em 0;
-         font-size:9.6pt; break-inside:avoid; }
+  .fig .pie{ font-size:8.3pt; color:var(--gris); font-family:"Segoe UI",sans-serif;
+             text-align:left; padding-top:.4em; border-top:1px solid var(--linea); margin-top:.3em; }
+  .caja{ background:var(--suave); border:1px solid var(--linea); padding:.5em .8em; margin:.7em 0;
+         font-size:9.3pt; break-inside:avoid; }
   .caja.alerta{ background:var(--riesgo-bg); border-color:#eeb4af; }
   .caja.verde{ background:var(--bien-bg); border-color:#b9d9c6; }
   .caja p:first-child{ margin-top:0; } .caja p:last-child{ margin-bottom:0; }
-  .formula{ text-align:center; font-family:"Cambria Math",Cambria,Georgia,serif; font-size:11pt; margin:.7em 0; }
-  .nota{ font-size:9pt; color:var(--gris); }
+  .nota{ font-size:8.6pt; color:var(--gris); }
   .pos{ color:var(--bien); font-weight:600; }
   .neg{ color:var(--riesgo); font-weight:600; }
   .neu{ color:var(--gris); font-weight:600; }
-  .salto{ break-before:page; }
-  .toc{ font-family:"Segoe UI",sans-serif; font-size:9.5pt; columns:2; column-gap:2em; text-align:left; }
-  .toc div{ margin:.18em 0; break-inside:avoid; }
-  .toc .n{ color:var(--gris); font-variant-numeric:tabular-nums; margin-right:.45em; }
 </style>
 </head>
 <body>
 
-<!-- ======================= PORTADA ======================= -->
-<section class="portada">
-  <div class="kicker">INF326 · Arquitectura de Software · Tarea 3</div>
-  <h1>Evaluación de la arquitectura del sistema<br>de alerta temprana de sismos</h1>
-  <div class="sub">Decisiones levantadas, riesgos, puntos de sensibilidad y propuestas de mejora</div>
-  <div class="regla"></div>
-
-  <table>
-    <tr><td><strong>Catalina Yañez</strong></td><td>202273010-2</td></tr>
-    <tr><td><strong>Eduardo Pacheco</strong></td><td>202273014-5</td></tr>
-    <tr><td><strong>Fernanda Ojeda</strong></td><td>202273025-0</td></tr>
-  </table>
-
-  <div class="pie">
-    Departamento de Informática · Universidad Técnica Federico Santa María<br>
-    Profesor: Pablo Cruz Navea · Diciembre de 2026
+<!-- ======================= ENCABEZADO ======================= -->
+<header class="encabezado">
+  <div class="kicker">INF326 · Arquitectura de Software · Tarea 3 · UTFSM · Diciembre 2026</div>
+  <h1>Evaluación de la arquitectura del sistema de alerta temprana de sismos</h1>
+  <div class="meta">
+    <strong>Catalina Yañez</strong> 202273010-2 &nbsp;·&nbsp;
+    <strong>Eduardo Pacheco</strong> 202273014-5 &nbsp;·&nbsp;
+    <strong>Fernanda Ojeda</strong> 202273025-0
   </div>
-</section>
-
-<!-- ======================= ÍNDICE ======================= -->
-<h2 style="margin-top:0">Contenido</h2>
-<div class="toc">
-  <div><span class="n">1</span>Objetivo y alcance de la evaluación</div>
-  <div><span class="n">2</span>Enfoque de evaluación adoptado</div>
-  <div><span class="n">3</span>La arquitectura evaluada</div>
-  <div><span class="n">4</span>De los <em>concerns</em> a requisitos verificables</div>
-  <div><span class="n">5</span>Análisis cuantitativo de la disponibilidad</div>
-  <div><span class="n">6</span>Análisis de cobertura geográfica</div>
-  <div><span class="n">7</span>Decisiones levantadas (ADR-01 a ADR-09)</div>
-  <div><span class="n">8</span>Decisiones adecuadas y decisiones riesgosas</div>
-  <div><span class="n">9</span>Puntos de sensibilidad y de <em>trade-off</em></div>
-  <div><span class="n">10</span>Decisiones mejoradas (ADR-10 a ADR-18)</div>
-  <div><span class="n">11</span>Verificación de la propuesta</div>
-  <div><span class="n">12</span>Conclusiones</div>
-  <div><span class="n">&nbsp;</span>Referencias</div>
-</div>
+</header>
 
 <!-- ======================= 1 ======================= -->
-<h2>1. Objetivo y alcance de la evaluación</h2>
+<h2>1. Alcance y método</h2>
 
-<p>Este informe evalúa la arquitectura actualmente implementada del sistema de notificación de
-sismos descrito en el enunciado de la Tarea 3, con el fin de determinar su idoneidad frente a
-los <em>concerns</em> declarados por los stakeholders. La evaluación levanta las decisiones
-arquitectónicas vigentes, determina cuáles apoyan y cuáles comprometen el logro de los requisitos
-derivados de esos <em>concerns</em>, identifica los puntos de sensibilidad del diseño y propone un
-conjunto de decisiones mejoradas.</p>
+<p>Se evalúa la arquitectura implementada (diagrama de despliegue del enunciado, figura 1) frente a
+los <em>concerns</em> de los stakeholders. Se usa un enfoque <em>decision-centric</em> (DCAR,
+van&nbsp;Heesch et&nbsp;al., 2014) con la clasificación del paso 6 de ATAM: se levantan las decisiones
+vigentes como ADR (plantilla de Nygard), se desafían contra los requisitos con el veredicto
+<span class="veredicto v-ok">buena</span>, <span class="veredicto v-med">aceptable</span> o
+<span class="veredicto v-mal">debe reconsiderarse</span>, se identifican puntos de sensibilidad y
+<em>trade-off</em>, y se proponen decisiones mejoradas.</p>
 
-<h3>1.1 Material de entrada</h3>
-<p>La única descripción arquitectónica disponible es el diagrama de despliegue de la figura 1 del
-enunciado, junto con las seis reglas de comportamiento que lo acompañan (publicación de un evento
-con información mínima, filtrado por un radio de 500 km, recuperación del detalle vía HTTP y las
-coordenadas de los cinco suscriptores) y los cuatro <em>concerns</em> de los stakeholders.</p>
-
-<h3>1.2 Regla de alcance: cómo se leen las ausencias</h3>
-<p>El enunciado pide explícitamente no realizar supuestos más allá de lo representado en el diagrama
-de despliegue. Esa restricción tiene una consecuencia metodológica que conviene hacer explícita,
-porque gobierna buena parte del análisis: <strong>cuando el diagrama no representa un mecanismo, la
-evaluación no supone que exista, pero tampoco supone que esté prohibido</strong>. Lo que registra es
-que, al momento de la revisión, <em>no hay evidencia arquitectónica</em> de ese mecanismo.</p>
-
-<p>En una evaluación de arquitectura esa falta de evidencia es en sí misma un hallazgo. Si la
-descripción arquitectónica de un sistema <em>safety-critical</em> no muestra réplicas, monitoreo ni
-control de acceso, entonces o bien esos mecanismos no existen, o bien existen pero no están
-documentados ni son visibles para los stakeholders que deben confiar en ellos. Ambos casos son
-problemas de la arquitectura. Por eso, a lo largo del informe esas ausencias se levantan como
-<em>decisiones implícitas</em> (ADR-07, ADR-08 y ADR-09), con el status marcado como tal.</p>
-
-<h3>1.3 Qué no cubre este informe</h3>
-<p>No se evalúan el algoritmo de detección sísmica, la calidad de los sensores, la interfaz hacia la
-población ni el proceso de desarrollo. La evaluación se limita a las propiedades que la estructura
-del sistema determina.</p>
-
-<!-- ======================= 2 ======================= -->
-<h2>2. Enfoque de evaluación adoptado</h2>
-
-<p>Se adopta un enfoque <strong>decision-centric</strong>, siguiendo DCAR (van&nbsp;Heesch et&nbsp;al.,
-2014), complementado con el paso 6 de ATAM (Kazman, Klein y Clements, 2000) para la clasificación de
-los hallazgos en riesgos, no-riesgos, puntos de sensibilidad y puntos de <em>trade-off</em>.</p>
-
-<p>La elección se justifica por tres razones. Primera, el entregable solicitado está formulado en
-términos de decisiones y de ADRs, que es exactamente la unidad de análisis de DCAR. Segunda, no se
-dispone de los stakeholders para las sesiones interactivas que ATAM requiere en sus pasos 1 a 3 y 7;
-DCAR está diseñado precisamente como una alternativa <em>lightweight</em> que opera sobre la
-descripción arquitectónica disponible. Tercera, el sistema ya está implementado, de modo que lo que se
-revisa son decisiones ya tomadas: cuáles conviene mantener y cuáles reconsiderar.</p>
-
-<p>Las actividades ejecutadas fueron: (i) lectura de la descripción arquitectónica y construcción
-del inventario de elementos; (ii) articulación de los <em>concerns</em> en requisitos de atributos de
-calidad y en escenarios con medida de respuesta; (iii) levantamiento y documentación de las
-decisiones vigentes como ADRs; (iv) desafío de cada decisión contra los requisitos, con clasificación
-en <span class="veredicto v-ok">buena</span>, <span class="veredicto v-med">aceptable</span> o
-<span class="veredicto v-mal">debe reconsiderarse</span>, que es la escala de veredictos del paso 8
-de DCAR; (v) identificación de puntos de sensibilidad y de <em>trade-off</em>; y (vi) propuesta de
-decisiones mejoradas con su relación de reemplazo sobre las vigentes.</p>
-
-<!-- ======================= 3 ======================= -->
-<h2>3. La arquitectura evaluada</h2>
+<p><strong>Regla de alcance.</strong> Conforme al enunciado no se hacen supuestos fuera del diagrama.
+Si el diagrama no representa un mecanismo (réplicas, seguridad, monitoreo), no se supone que exista:
+se registra que no hay evidencia arquitectónica de él y la ausencia se levanta como <em>decisión
+implícita</em> (ADR-07 a ADR-09).</p>
 
 <div class="fig chica">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 560" width="100%">
@@ -205,348 +123,78 @@ decisiones mejoradas con su relación de reemplazo sobre las vigentes.</p>
 </style>
 <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1a1a1a" stroke-width="1.3"/></marker></defs>
 <path class="n" d="M14,215 L23,206 L273,206 L264,215 Z"/><path class="n" d="M264,215 L273,206 L273,336 L264,345 Z"/><rect class="n" x="14" y="215" width="250" height="130"/><text class="nt" x="139" y="230" text-anchor="middle">Warning Center</text><rect class="c" x="28" y="240" width="108" height="88"/><rect x="121" y="245" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="118" y="247" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="118" y="253" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="35" y="256">&#171;component&#187;</text><text class="st" x="35" y="267">&#171;publisher&#187;</text><text class="cn" x="35" y="280">Notificador</text><text class="cn" x="35" y="291">Sismos</text><rect class="c" x="146" y="240" width="104" height="88"/><rect x="235" y="245" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="232" y="247" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="232" y="253" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="153" y="256">&#171;component&#187;</text><text class="cn" x="153" y="269">Messaging</text><text class="cn" x="153" y="280">System</text><path class="n" d="M385,16 L394,7 L604,7 L595,16 Z"/><path class="n" d="M595,16 L604,7 L604,93 L595,102 Z"/><rect class="n" x="385" y="16" width="210" height="86"/><text class="nt" x="490" y="31" text-anchor="middle">Arica Regional Node</text><rect class="c" x="399" y="40" width="182" height="50"/><rect x="566" y="45" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="563" y="47" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="563" y="53" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="406" y="56">&#171;component&#187;</text><text class="st" x="406" y="67">&#171;subscriber&#187;</text><text class="cn" x="406" y="80">Arica</text><path class="n" d="M385,116 L394,107 L604,107 L595,116 Z"/><path class="n" d="M595,116 L604,107 L604,193 L595,202 Z"/><rect class="n" x="385" y="116" width="210" height="86"/><text class="nt" x="490" y="131" text-anchor="middle">Coquimbo Regional Node</text><rect class="c" x="399" y="140" width="182" height="50"/><rect x="566" y="145" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="563" y="147" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="563" y="153" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="406" y="156">&#171;component&#187;</text><text class="st" x="406" y="167">&#171;subscriber&#187;</text><text class="cn" x="406" y="180">Coquimbo</text><path class="n" d="M385,216 L394,207 L604,207 L595,216 Z"/><path class="n" d="M595,216 L604,207 L604,293 L595,302 Z"/><rect class="n" x="385" y="216" width="210" height="86"/><text class="nt" x="490" y="231" text-anchor="middle">Valpara&#237;so Regional Node</text><rect class="c" x="399" y="240" width="182" height="50"/><rect x="566" y="245" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="563" y="247" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="563" y="253" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="406" y="256">&#171;component&#187;</text><text class="st" x="406" y="267">&#171;subscriber&#187;</text><text class="cn" x="406" y="280">Valpara&#237;so</text><path class="n" d="M385,316 L394,307 L604,307 L595,316 Z"/><path class="n" d="M595,316 L604,307 L604,393 L595,402 Z"/><rect class="n" x="385" y="316" width="210" height="86"/><text class="nt" x="490" y="331" text-anchor="middle">Concepci&#243;n Regional Node</text><rect class="c" x="399" y="340" width="182" height="50"/><rect x="566" y="345" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="563" y="347" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="563" y="353" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="406" y="356">&#171;component&#187;</text><text class="st" x="406" y="367">&#171;subscriber&#187;</text><text class="cn" x="406" y="380">Concepci&#243;n</text><path class="n" d="M385,416 L394,407 L604,407 L595,416 Z"/><path class="n" d="M595,416 L604,407 L604,493 L595,502 Z"/><rect class="n" x="385" y="416" width="210" height="86"/><text class="nt" x="490" y="431" text-anchor="middle">Punta Arenas Regional Node</text><rect class="c" x="399" y="440" width="182" height="50"/><rect x="566" y="445" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="563" y="447" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="563" y="453" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="406" y="456">&#171;component&#187;</text><text class="st" x="406" y="467">&#171;subscriber&#187;</text><text class="cn" x="406" y="480">Punta Arenas</text><path class="n" d="M710,215 L719,206 L924,206 L915,215 Z"/><path class="n" d="M915,215 L924,206 L924,336 L915,345 Z"/><rect class="n" x="710" y="215" width="205" height="130"/><text class="nt" x="812" y="230" text-anchor="middle">Warning Center</text><rect class="c" x="724" y="245" width="177" height="78"/><rect x="886" y="250" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="883" y="252" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="883" y="258" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="731" y="261">&#171;component&#187;</text><text class="st" x="731" y="272">&#171;http_endpoint&#187;</text><text class="cn" x="731" y="285">Datos Sismos</text><path class="lk" d="M250,284 C320,284 330,59 385,59"/><path class="lk" d="M250,284 C320,284 330,159 385,159"/><path class="lk" d="M250,284 C320,284 330,259 385,259"/><path class="lk" d="M250,284 C320,284 330,359 385,359"/><path class="lk" d="M250,284 C320,284 330,459 385,459"/><path class="us" d="M595,59 C660,59 670,280 710,280" marker-end="url(#fo)"/><path class="us" d="M595,159 C660,159 670,280 710,280" marker-end="url(#fo)"/><path class="us" d="M595,259 C660,259 670,280 710,280" marker-end="url(#fo)"/><path class="us" d="M595,359 C660,359 670,280 710,280" marker-end="url(#fo)"/><path class="us" d="M595,459 C660,459 670,280 710,280" marker-end="url(#fo)"/><text class="lb" x="330" y="200" text-anchor="middle">publish / notify</text><text class="lb" x="655" y="205" text-anchor="middle">&#171;use&#187; (GET detalle)</text></svg>
-  <div class="pie"><strong>Figura 1.</strong> Arquitectura actualmente implementada, redibujada a
-  partir del diagrama de despliegue del enunciado. Trazo continuo: difusión del evento desde el
-  <em>Messaging System</em> hacia los cinco suscriptores. Trazo discontinuo: relación
-  «use» de cada suscriptor hacia el servicio HTTP de detalle.</div>
+  <div class="pie"><strong>Figura 1.</strong> Arquitectura vigente. Notificador, <em>Messaging
+  System</em> y <em>Datos Sismos</em> en el Warning Center; un suscriptor por nodo regional. Trazo
+  continuo: difusión del evento. Trazo discontinuo: «use» hacia el servicio HTTP de detalle.</div>
 </div>
 
-<h3>3.1 Inventario de elementos</h3>
+<!-- ======================= 2 ======================= -->
+<h2>2. Requisitos derivados de los <em>concerns</em></h2>
 
 <table>
-  <caption><strong>Tabla 1.</strong> Elementos de la arquitectura y su responsabilidad, según el diagrama de despliegue.</caption>
-  <thead><tr>
-    <th style="width:21%">Elemento</th><th style="width:16%">Estereotipo</th>
-    <th style="width:21%">Emplazamiento</th><th>Responsabilidad</th><th style="width:9%" class="c">Instancias</th>
-  </tr></thead>
+  <caption><strong>Tabla 1.</strong> <em>Concerns</em>, requisitos y escenarios de calidad usados para desafiar las decisiones.</caption>
+  <thead><tr><th style="width:5%">ID</th><th style="width:25%"><em>Concern</em> → requisito</th>
+    <th style="width:5%">Esc.</th><th>Escenario (estímulo → medida de respuesta)</th></tr></thead>
   <tbody>
-    <tr><td>Notificador Sismos</td><td>«component» «publisher»</td><td>Warning Center</td>
-        <td>Publica el evento sísmico con información mínima.</td><td class="c">1</td></tr>
-    <tr><td>Messaging System</td><td>«component»</td><td>Warning Center</td>
-        <td>Distribuye el evento publicado a los suscriptores.</td><td class="c">1</td></tr>
-    <tr><td>Datos Sismos</td><td>«component» «http_endpoint»</td><td>Warning Center</td>
-        <td>Entrega el detalle del sismo a quien lo solicite.</td><td class="c">1</td></tr>
-    <tr><td>Arica</td><td>«component» «subscriber»</td><td>Arica Regional Node</td>
-        <td rowspan="5">Recibe todo evento, evalúa si el epicentro está a menos de 500 km de su
-        coordenada y, si lo está, solicita el detalle al servicio HTTP.</td><td class="c">1</td></tr>
-    <tr><td>Coquimbo</td><td>«component» «subscriber»</td><td>Coquimbo Regional Node</td><td class="c">1</td></tr>
-    <tr><td>Valparaíso</td><td>«component» «subscriber»</td><td>Valparaíso Regional Node</td><td class="c">1</td></tr>
-    <tr><td>Concepción</td><td>«component» «subscriber»</td><td>Concepción Regional Node</td><td class="c">1</td></tr>
-    <tr><td>Punta Arenas</td><td>«component» «subscriber»</td><td>Punta Arenas Regional Node</td><td class="c">1</td></tr>
+    <tr><td rowspan="2"><strong>C1</strong></td><td rowspan="2"><em>Safety-critical</em>: ningún sismo de
+      interés sin alertar; ninguna alerta por un evento inexistente.</td>
+      <td><strong>E1</strong></td><td>Sismo a 120 km de una ciudad → la región lo reconoce y alerta en &lt; 2 s.</td></tr>
+    <tr><td><strong>E8</strong></td><td>Cae el servicio de detalle durante un sismo → la alerta se emite igual.</td></tr>
+    <tr><td rowspan="2"><strong>C2</strong></td><td rowspan="2">Uptime 99,9997 %: indisponibilidad no
+      planificada <em>U</em> ≤ 3,0 × 10<sup>−6</sup> (≈ 95 s/año).</td>
+      <td><strong>E3</strong></td><td>Un año de operación → caída no planificada ≤ 95 s.</td></tr>
+    <tr><td><strong>E7</strong></td><td>Un sismo daña el Warning Center → las demás regiones siguen alertadas; recuperación &lt; 10 s.</td></tr>
+    <tr><td rowspan="2"><strong>C3</strong></td><td rowspan="2">Escalabilidad y tolerancia a fallos: agregar
+      regiones sin rediseño; seguir alertando ante la caída de un componente.</td>
+      <td><strong>E2</strong></td><td>Falla cualquier instancia → sin alertas perdidas; conmutación automática &lt; 10 s.</td></tr>
+    <tr><td><strong>E6</strong></td><td>Se agregan 50 regiones → latencia dentro del 110 % de la actual.</td></tr>
+    <tr><td rowspan="2"><strong>C4</strong></td><td rowspan="2">Resistencia a ataques externos e internos:
+      sólo actores autenticados actúan; toda acción crítica es atribuible.</td>
+      <td><strong>E4</strong></td><td>Externo inyecta un sismo falso → 100 % de eventos no firmados descartados.</td></tr>
+    <tr><td><strong>E5</strong></td><td>Interno altera datos de un sismo → acción registrada y atribuida a una identidad.</td></tr>
   </tbody>
 </table>
 
-<h3>3.2 Enfoques arquitectónicos identificados</h3>
-<p>Siguiendo el paso 4 de ATAM, se reconocen tres enfoques en la arquitectura vigente:</p>
+<p><strong>Dos hallazgos cuantitativos</strong> sustentan la evaluación:</p>
 <ul>
-  <li><strong>Patrón publish/subscribe con intermediario.</strong> El notificador publica sin conocer
-  a los receptores y un broker se encarga de la distribución.</li>
-  <li><strong>Variante <em>pull</em> en la obtención del detalle (<em>thin event</em>).</strong> El
-  evento transporta lo mínimo para decidir y el consumidor recupera el resto por su cuenta, lo que en
-  la literatura de mensajería corresponde a <em>event notification</em> seguida de <em>query</em>.</li>
-  <li><strong>Filtrado del lado del consumidor.</strong> La selección del interés ocurre en el
-  suscriptor y no en el enrutamiento del broker.</li>
+  <li><strong>Disponibilidad.</strong> La alerta exige cuatro elementos en serie (notificador,
+  mensajería, suscriptor y, por ADR-02, el servicio de detalle), cada uno de instancia única. Para
+  cumplir C2 cada uno necesitaría <em>U<sub>i</sub></em> ≤ 7,5 × 10<sup>−7</sup>, es decir, un MTBF de
+  13 años aun reparando en 5 minutos. Con valores plausibles (99,9 % por componente) la cadena rinde
+  ≈ 35 h de caída al año, unas 1 300 veces el presupuesto. Además, la redundancia sólo ayuda si las
+  réplicas son independientes: con un 1 % de fallos de causa común (mismo sitio) un par redundante
+  rinde 11 veces peor, lo que agota el presupuesto.</li>
+  <li><strong>Cobertura.</strong> Con las cinco coordenadas y el radio de 500 km (distancia
+  haversine) quedan zonas que ningún suscriptor cubre: Antofagasta (576 km de Arica), Puerto Montt
+  (516 km de Concepción), Castro (632 km) y Coyhaique (848 km de Punta Arenas). Es un falso negativo
+  de diseño: ninguna mejora de disponibilidad lo corrige.</li>
 </ul>
 
-<!-- ======================= 4 ======================= -->
-<h2>4. De los <em>concerns</em> a requisitos verificables</h2>
+<!-- ======================= 3 ======================= -->
+<h2>3. Decisiones levantadas (ADR-01 a ADR-09)</h2>
 
-<p>Los cuatro <em>concerns</em> declarados están formulados en el nivel de las "metas blandas". Para
-poder desafiar decisiones contra ellos hay que articularlos en atributos de calidad y después en
-escenarios con una medida de respuesta.</p>
-
-<table>
-  <caption><strong>Tabla 2.</strong> Articulación de los <em>concerns</em> en atributos de calidad (nomenclatura ISO 25010:2023).</caption>
-  <thead><tr><th style="width:7%">ID</th><th style="width:31%"><em>Concern</em> del stakeholder</th>
-    <th style="width:26%">Atributo(s) de calidad</th><th>Requisito derivado</th></tr></thead>
-  <tbody>
-    <tr><td><strong>C1</strong></td><td>El sistema es <em>safety-critical</em>.</td>
-      <td><em>Safety</em> (<em>fail safe</em>, <em>hazard warning</em>); <em>functional correctness</em></td>
-      <td>Ningún sismo de interés para una región puede dejar de alertarse, y ninguna alerta puede
-      emitirse por un evento inexistente.</td></tr>
-    <tr><td><strong>C2</strong></td><td><em>Uptime steady-state</em> de 99,9997 %, sin contar
-      mantenimiento.</td><td><em>Reliability</em> → <em>availability</em></td>
-      <td>Indisponibilidad no planificada <em>U</em> ≤ 3,0 × 10<sup>−6</sup>.</td></tr>
-    <tr><td><strong>C3</strong></td><td>Alta escalabilidad y tolerancia a fallos.</td>
-      <td><em>Flexibility</em> → <em>scalability</em>; <em>reliability</em> → <em>fault tolerance</em>,
-      <em>recoverability</em></td>
-      <td>Agregar regiones sin rediseñar; el sistema sigue alertando ante la caída de cualquier
-      componente individual.</td></tr>
-    <tr><td><strong>C4</strong></td><td>Resistencia a ataques externos <em>e internos</em>.</td>
-      <td><em>Security</em>: confidencialidad, integridad, autenticidad, no repudio,
-      <em>accountability</em>, resistencia</td>
-      <td>Sólo actores autenticados y autorizados publican, consumen o consultan; toda acción crítica
-      queda registrada y es atribuible.</td></tr>
-  </tbody>
-</table>
-
-<h3>4.1 Escenarios de atributos de calidad</h3>
-
-<table>
-  <caption><strong>Tabla 3.</strong> Escenarios priorizados. La prioridad se expresa como
-  (<em>importancia para el stakeholder</em>, <em>dificultad arquitectónica estimada</em>), con escala A&nbsp;&gt;&nbsp;M&nbsp;&gt;&nbsp;B.</caption>
-  <thead><tr><th style="width:6%">ID</th><th style="width:19%">Estímulo / origen</th>
-    <th style="width:28%">Respuesta esperada</th><th style="width:30%">Medida de respuesta</th>
-    <th style="width:8%" class="c">Prior.</th><th style="width:9%" class="c">Concern</th></tr></thead>
-  <tbody>
-    <tr><td><strong>E1</strong></td><td>Ocurre un sismo a 120 km de una ciudad con suscriptor / red sísmica</td>
-      <td>Esa región recibe el evento, lo reconoce como de interés y dispone de la información para alertar</td>
-      <td>Probabilidad de omisión &lt; 10<sup>−6</sup> por evento; alerta disponible en la región en menos de 2 s</td>
-      <td class="c">(A, A)</td><td class="c">C1</td></tr>
-    <tr><td><strong>E2</strong></td><td>Falla una instancia cualquiera de la cadena de alerta / fallo de hardware o software</td>
-      <td>El sistema continúa entregando alertas sin intervención humana</td>
-      <td>Ninguna alerta perdida; conmutación completada en &lt; 10 s</td>
-      <td class="c">(A, A)</td><td class="c">C2, C3</td></tr>
-    <tr><td><strong>E3</strong></td><td>Operación continua durante un año / uso normal</td>
-      <td>El sistema permanece operativo</td>
-      <td>Indisponibilidad no planificada acumulada ≤ 95 s al año</td>
-      <td class="c">(A, A)</td><td class="c">C2</td></tr>
-    <tr><td><strong>E4</strong></td><td>Un actor externo no autenticado inyecta un evento sísmico falso en el bus</td>
-      <td>El evento es rechazado y el intento queda registrado y notificado</td>
-      <td>100 % de los eventos no firmados por un emisor autorizado son descartados</td>
-      <td class="c">(A, M)</td><td class="c">C4, C1</td></tr>
-    <tr><td><strong>E5</strong></td><td>Un operador interno con acceso legítimo modifica o suprime datos de un sismo</td>
-      <td>La acción queda atribuida a una identidad y es detectable <em>a posteriori</em></td>
-      <td>100 % de las operaciones de escritura y lectura sensible en registro inmutable de auditoría</td>
-      <td class="c">(A, M)</td><td class="c">C4</td></tr>
-    <tr><td><strong>E6</strong></td><td>Se incorporan 50 nuevas regiones / crecimiento del despliegue</td>
-      <td>El sistema las atiende sin rediseño ni degradación perceptible</td>
-      <td>Latencia extremo a extremo con 55 suscriptores dentro del 110 % del valor con 5</td>
-      <td class="c">(A, M)</td><td class="c">C3</td></tr>
-    <tr><td><strong>E7</strong></td><td>Un sismo relevante afecta físicamente al emplazamiento del Warning Center</td>
-      <td>El sistema sigue emitiendo alertas para las regiones no afectadas</td>
-      <td>Degradación limitada a la zona siniestrada; servicio restablecido en &lt; 10 s</td>
-      <td class="c">(A, A)</td><td class="c">C1, C2, C3</td></tr>
-    <tr><td><strong>E8</strong></td><td>Cae el servicio de detalle mientras ocurre un sismo de interés</td>
-      <td>La alerta se emite igualmente con la información disponible</td>
-      <td>La emisión de la alerta no depende de la disponibilidad del servicio de detalle</td>
-      <td class="c">(A, M)</td><td class="c">C1, C2</td></tr>
-  </tbody>
-</table>
-
-<div class="caja">
-  <p><strong>Sobre el escenario E7.</strong> Que un sismo dañe al sistema que debe anunciarlo es el
-  modo de fallo que define este dominio. Cualquier evaluación
-  de esta arquitectura tiene que incluirlo, porque un fallo correlacionado con la amenaza que el
-  sistema debe anunciar invalida la premisa de independencia sobre la que se apoya todo cálculo de
-  disponibilidad (véase §5.4).</p>
-</div>
-
-<!-- ======================= 5 ======================= -->
-<h2>5. Análisis cuantitativo de la disponibilidad</h2>
-
-<p>El <em>concern</em> C2 es el único expresado numéricamente, lo que permite convertirlo en una
-prueba objetiva sobre la arquitectura.</p>
-
-<h3>5.1 El presupuesto de indisponibilidad</h3>
-<p>Con una disponibilidad objetivo <em>A</em> = 99,9997 %, la indisponibilidad admisible es
-<em>U</em> = 1 − <em>A</em> = 3,0 × 10<sup>−6</sup>. Sobre 10<sup>6</sup> horas de operación eso
-equivale a 3,0 horas de caída, cifra consistente con las "aproximadamente 4 horas" que indica el
-enunciado. Llevado a plazos operativos:</p>
-
-<table style="width:62%">
-  <caption><strong>Tabla 4.</strong> Presupuesto de caída no planificada para <em>U</em> = 3,0 × 10<sup>−6</sup>.</caption>
-  <thead><tr><th>Ventana de observación</th><th class="num">Caída máxima admisible</th></tr></thead>
-  <tbody>
-    <tr><td>10<sup>6</sup> horas</td><td class="num">3,00 h</td></tr>
-    <tr><td>1 año (8 760 h)</td><td class="num">94,6 s</td></tr>
-    <tr><td>90 días (2 160 h)</td><td class="num">23,3 s</td></tr>
-    <tr><td>1 mes (730 h)</td><td class="num">7,9 s</td></tr>
-  </tbody>
-</table>
-
-<p>El objetivo se sitúa entre cinco y seis "nueves". Noventa y cinco segundos al año es un
-presupuesto que no admite intervención humana: ningún procedimiento que requiera que una persona
-reciba un aviso, se conecte y reinicie un servicio cabe dentro de él.</p>
-
-<h3>5.2 La cadena de alerta es una serie</h3>
-<p>Para que una región reciba una alerta útil deben funcionar, según la figura 1, cuatro elementos en
-secuencia: el notificador, el sistema de mensajería, el suscriptor de esa región y, por la decisión
-de publicar sólo información mínima, el servicio de detalle. Es una configuración en serie: basta que
-uno falle para que el servicio se interrumpa. Su disponibilidad es el producto de las individuales y,
-para valores cercanos a 1, la indisponibilidad total se aproxima bien por la suma:</p>
-
-<div class="formula">
-  <em>A</em><sub>sys</sub> = ∏<sub>i</sub> <em>A</em><sub>i</sub> &nbsp;&nbsp;⟹&nbsp;&nbsp;
-  <em>U</em><sub>sys</sub> ≈ Σ<sub>i</sub> <em>U</em><sub>i</sub>
-</div>
-
-<p>Si se reparte el presupuesto de forma uniforme entre los cuatro elementos, a cada uno le
-corresponde <em>U<sub>i</sub></em> ≤ 7,5 × 10<sup>−7</sup>, es decir <em>A<sub>i</sub></em> ≥
-99,999925 %. Aplicando <em>A</em> = MTBF / (MTBF + MTTR):</p>
-
-<table style="width:78%">
-  <caption><strong>Tabla 5.</strong> MTBF exigido a <em>cada</em> componente de instancia única, según su MTTR,
-  para cumplir <em>U<sub>i</sub></em> ≤ 7,5 × 10<sup>−7</sup>.</caption>
-  <thead><tr><th>MTTR del componente</th><th class="num">MTBF requerido</th><th class="num">Equivalente</th></tr></thead>
-  <tbody>
-    <tr><td>5 minutos</td><td class="num">111 111 h</td><td class="num">12,7 años</td></tr>
-    <tr><td>30 minutos</td><td class="num">666 666 h</td><td class="num">76,1 años</td></tr>
-    <tr><td>1 hora</td><td class="num">1 333 332 h</td><td class="num">152,2 años</td></tr>
-    <tr><td>4 horas</td><td class="num">5 333 329 h</td><td class="num">608,8 años</td></tr>
-  </tbody>
-</table>
-
-<div class="caja alerta">
-  <p><strong>Resultado 1.</strong> Aun con una reparación excepcionalmente rápida de cinco minutos,
-  cada componente individual tendría que operar casi trece años sin un solo fallo. Ninguna instancia
-  única de software sobre hardware real sostiene esa cifra. <strong>El objetivo C2 es inalcanzable
-  por construcción con la arquitectura vigente</strong>, con independencia de la calidad con que se
-  implemente cada componente.</p>
-</div>
-
-<p>El cálculo inverso refuerza la conclusión. Si se admite un MTBF por componente de un año (ya
-optimista para software en producción), el MTTR tolerable es de <strong>23,7 segundos</strong>. Con
-un MTBF de un mes, baja a 1,9 segundos. La recuperación tiene que ser automática; no hay otra
-opción dentro del presupuesto.</p>
-
-<h3>5.3 Orden de magnitud de la brecha</h3>
-<p>Para dimensionar la distancia entre lo exigido y lo plausible, supóngase que cada uno de los
-cuatro componentes alcanza <em>A<sub>i</sub></em> = 99,9 %, valor razonable para un servicio bien
-operado con reinicio automático. La cadena completa rinde entonces <em>A</em> = 99,6006 %, esto es
-<strong>35 horas de caída al año</strong>: unas <strong>1 331 veces</strong> el presupuesto de
-94,6 segundos.</p>
-
-<h3>5.4 La redundancia sólo sirve si las réplicas son independientes</h3>
-<p>El camino conocido para cerrar la brecha es la redundancia: con <em>k</em> réplicas
-<em>independientes</em> de disponibilidad <em>A<sub>c</sub></em> cada una, la etapa falla sólo si
-fallan todas, y <em>U</em><sub>etapa</sub> = (1 − <em>A<sub>c</sub></em>)<sup><em>k</em></sup>. Dos
-réplicas al 99,9 % rinden 10<sup>−6</sup>, dentro del presupuesto por etapa.</p>
-
-<p>Esa ganancia depende de que las réplicas sean <em>independientes</em>. Si comparten emplazamiento,
-alimentación eléctrica o enlace de red, una fracción β de los fallos las afecta simultáneamente
-(fallo de causa común) y la etapa rinde <em>U</em> ≈ (1−β)(1−<em>A<sub>c</sub></em>)<sup><em>k</em></sup>
-+ β(1−<em>A<sub>c</sub></em>):</p>
-
-<table style="width:72%">
-  <caption><strong>Tabla 6.</strong> Degradación de un par redundante (<em>A<sub>c</sub></em> = 99,9 %, <em>k</em> = 2)
-  según la fracción β de fallos de causa común.</caption>
-  <thead><tr><th>β (acoplamiento entre réplicas)</th><th class="num"><em>U</em> de la etapa</th><th class="num">Factor de degradación</th></tr></thead>
-  <tbody>
-    <tr><td>0 % (réplicas plenamente independientes)</td><td class="num">1,0 × 10<sup>−6</sup></td><td class="num">referencia</td></tr>
-    <tr><td>1 % (mismo centro de datos)</td><td class="num">1,1 × 10<sup>−5</sup></td><td class="num">11 ×</td></tr>
-    <tr><td>10 % (mismo bastidor o misma red)</td><td class="num">1,0 × 10<sup>−4</sup></td><td class="num">101 ×</td></tr>
-  </tbody>
-</table>
-
-<div class="caja alerta">
-  <p><strong>Resultado 2.</strong> Un acoplamiento de apenas el 1 % entre réplicas multiplica por
-  once la indisponibilidad de la etapa y agota por sí solo el presupuesto completo del sistema. Para
-  esta arquitectura la consecuencia es directa: <strong>replicar componentes dentro del mismo
-  emplazamiento "Warning Center" no resuelve C2</strong>. La redundancia tiene que ser geográfica,
-  porque en un sistema de alerta sísmica el factor de causa común dominante es un sismo.</p>
-</div>
-
-<!-- ======================= 6 ======================= -->
-<h2>6. Análisis de cobertura geográfica</h2>
-
-<p>Las cinco coordenadas y el radio de 500 km son datos del enunciado, de modo que la cobertura del
-sistema queda determinada y puede calcularse. Aplicando la distancia geodésica (haversine) entre cada
-localidad y el suscriptor más cercano se obtiene el resultado de la figura 2.</p>
-
-<div class="fig">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 320" width="100%">
-<style>
-  .n  { fill:#fff; stroke:#1a1a1a; stroke-width:1.4 }
-  .nt { font:bold 11.5px 'Segoe UI',sans-serif; fill:#1a1a1a }
-  .c  { fill:#f4f4f5; stroke:#1a1a1a; stroke-width:1 }
-  .st { font:italic 9px 'Segoe UI',sans-serif; fill:#6b7280 }
-  .cn { font:bold 10px 'Segoe UI',sans-serif; fill:#1a1a1a }
-  .lb { font:9px 'Segoe UI',sans-serif; fill:#6b7280 }
-  .lk { stroke:#1a1a1a; stroke-width:1.1; fill:none }
-  .us { stroke:#1a1a1a; stroke-width:1.1; fill:none; stroke-dasharray:5 3 }
-
-      .cov { fill:#eaf4ee; stroke:#1f6f43; stroke-width:1 }
-      .gap { fill:#fdeceb; stroke:#b42318; stroke-width:1 }
-      .ax  { stroke:#6b7280; stroke-width:1 }
-      .tk  { font:9px 'Segoe UI',sans-serif; fill:#6b7280 }
-      .cy  { font:bold 9.5px 'Segoe UI',sans-serif; fill:#1a1a1a }
-      .bad { font:bold 9.5px 'Segoe UI',sans-serif; fill:#b42318 }
-      .gl  { font:bold 10.5px 'Segoe UI',sans-serif; fill:#b42318 }
-    </style>
-<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1a1a1a" stroke-width="1.3"/></marker></defs>
-<rect x="120" y="128" width="710" height="46" fill="#fff" stroke="#6b7280" stroke-width="1"/><rect class="cov" x="120.0" y="128" width="144.7" height="46"/><rect class="cov" x="305.0" y="128" width="255.9" height="46"/><rect class="cov" x="679.5" y="128" width="145.0" height="46"/><rect class="gap" x="264.7" y="128" width="40.3" height="46"/><text class="gl" x="284.8" y="152" text-anchor="middle">~278 km</text><text class="tk" x="284.8" y="165" text-anchor="middle">sin cobertura</text><rect class="gap" x="560.8" y="128" width="118.6" height="46"/><text class="gl" x="620.1" y="152" text-anchor="middle">~819 km</text><text class="tk" x="620.1" y="165" text-anchor="middle">sin cobertura</text><line class="ax" x1="120" y1="192" x2="830" y2="192"/><line class="ax" x1="136.1" y1="192" x2="136.1" y2="197"/><text class="tk" x="136.1" y="209" text-anchor="middle">15&#176;S</text><line class="ax" x1="216.8" y1="192" x2="216.8" y2="197"/><text class="tk" x="216.8" y="209" text-anchor="middle">20&#176;S</text><line class="ax" x1="297.5" y1="192" x2="297.5" y2="197"/><text class="tk" x="297.5" y="209" text-anchor="middle">25&#176;S</text><line class="ax" x1="378.2" y1="192" x2="378.2" y2="197"/><text class="tk" x="378.2" y="209" text-anchor="middle">30&#176;S</text><line class="ax" x1="458.9" y1="192" x2="458.9" y2="197"/><text class="tk" x="458.9" y="209" text-anchor="middle">35&#176;S</text><line class="ax" x1="539.5" y1="192" x2="539.5" y2="197"/><text class="tk" x="539.5" y="209" text-anchor="middle">40&#176;S</text><line class="ax" x1="620.2" y1="192" x2="620.2" y2="197"/><text class="tk" x="620.2" y="209" text-anchor="middle">45&#176;S</text><line class="ax" x1="700.9" y1="192" x2="700.9" y2="197"/><text class="tk" x="700.9" y="209" text-anchor="middle">50&#176;S</text><line class="ax" x1="781.6" y1="192" x2="781.6" y2="197"/><text class="tk" x="781.6" y="209" text-anchor="middle">55&#176;S</text><text class="tk" x="842" y="196">latitud</text><line x1="192.2" y1="118" x2="192.2" y2="174" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="192.2" cy="118" r="3.5" fill="#1a1a1a"/><text class="cy" x="192.2" y="108" text-anchor="middle">Arica</text><line x1="377.4" y1="118" x2="377.4" y2="174" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="377.4" cy="118" r="3.5" fill="#1a1a1a"/><text class="cy" x="377.4" y="108" text-anchor="middle">Coquimbo</text><line x1="427.2" y1="118" x2="427.2" y2="174" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="427.2" cy="118" r="3.5" fill="#1a1a1a"/><text class="cy" x="427.2" y="108" text-anchor="middle">Valpara&#237;so</text><line x1="488.3" y1="118" x2="488.3" y2="174" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="488.3" cy="118" r="3.5" fill="#1a1a1a"/><text class="cy" x="488.3" y="108" text-anchor="middle">Concepci&#243;n</text><line x1="751.9" y1="118" x2="751.9" y2="174" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="751.9" cy="118" r="3.5" fill="#1a1a1a"/><text class="cy" x="751.9" y="108" text-anchor="middle">Punta Arenas</text><line x1="275.7" y1="176" x2="275.7" y2="221" stroke="#b42318" stroke-width="0.9" stroke-dasharray="2 2"/><circle cx="275.7" cy="176" r="3" fill="#b42318"/><text class="bad" x="275.7" y="230" text-anchor="middle">Antofagasta &#183; 576 km</text><line x1="563.3" y1="176" x2="563.3" y2="221" stroke="#b42318" stroke-width="0.9" stroke-dasharray="2 2"/><circle cx="563.3" cy="176" r="3" fill="#b42318"/><text class="bad" x="563.3" y="230" text-anchor="middle">Puerto Montt &#183; 516 km</text><line x1="579.6" y1="176" x2="579.6" y2="245" stroke="#b42318" stroke-width="0.9" stroke-dasharray="2 2"/><circle cx="579.6" cy="176" r="3" fill="#b42318"/><text class="bad" x="579.6" y="254" text-anchor="middle">Castro &#183; 632 km</text><line x1="629.4" y1="176" x2="629.4" y2="269" stroke="#b42318" stroke-width="0.9" stroke-dasharray="2 2"/><circle cx="629.4" cy="176" r="3" fill="#b42318"/><text class="bad" x="629.4" y="278" text-anchor="middle">Coyhaique &#183; 848 km</text><text class="tk" x="120" y="44">Bandas de cobertura del radio de inter&#233;s de 500 km proyectadas sobre el eje norte-sur.</text><text class="tk" x="120" y="58">Las distancias indicadas para las localidades sin cobertura son geod&#233;sicas (haversine) al suscriptor m&#225;s cercano.</text></svg>
-  <div class="pie"><strong>Figura 2.</strong> Cobertura del radio de interés de 500 km proyectada
-  sobre el eje norte-sur. Las bandas claras corresponden a territorio cubierto por al menos un
-  suscriptor; las bandas marcadas, a territorio donde ningún suscriptor reconocería el sismo como
-  de su interés.</div>
-</div>
-
-<table style="width:85%">
-  <caption><strong>Tabla 7.</strong> Distancia geodésica de localidades seleccionadas al suscriptor más
-  cercano. Un sismo con epicentro en estas localidades no sería de interés para ningún suscriptor.</caption>
-  <thead><tr><th>Localidad</th><th>Suscriptor más cercano</th><th class="num">Distancia</th><th class="c">¿Cubierta?</th></tr></thead>
-  <tbody>
-    <tr><td>Iquique</td><td>Arica</td><td class="num">194,8 km</td><td class="c pos">Sí</td></tr>
-    <tr><td>Calama</td><td>Arica</td><td class="num">464,9 km</td><td class="c pos">Sí</td></tr>
-    <tr><td><strong>Antofagasta</strong></td><td>Arica</td><td class="num">575,7 km</td><td class="c neg">No</td></tr>
-    <tr><td>Copiapó</td><td>Coquimbo</td><td class="num">303,9 km</td><td class="c pos">Sí</td></tr>
-    <tr><td>Santiago</td><td>Valparaíso</td><td class="num">100,4 km</td><td class="c pos">Sí</td></tr>
-    <tr><td>Temuco</td><td>Concepción</td><td class="num">216,1 km</td><td class="c pos">Sí</td></tr>
-    <tr><td>Valdivia</td><td>Concepción</td><td class="num">333,2 km</td><td class="c pos">Sí</td></tr>
-    <tr><td><strong>Puerto Montt</strong></td><td>Concepción</td><td class="num">516,3 km</td><td class="c neg">No</td></tr>
-    <tr><td><strong>Castro</strong></td><td>Concepción</td><td class="num">631,8 km</td><td class="c neg">No</td></tr>
-    <tr><td><strong>Coyhaique</strong></td><td>Punta Arenas</td><td class="num">848,3 km</td><td class="c neg">No</td></tr>
-    <tr><td>Puerto Williams</td><td>Punta Arenas</td><td class="num">291,4 km</td><td class="c pos">Sí</td></tr>
-  </tbody>
-</table>
-
-<div class="caja alerta">
-  <p><strong>Resultado 3.</strong> La combinación de cinco puntos de suscripción con un radio fijo de
-  500 km deja dos franjas sin cobertura: una de unos 280 km entre Arica y Coquimbo, que incluye a
-  Antofagasta, y otra de unos 820 km entre Concepción y Punta Arenas, que incluye a Puerto Montt,
-  Castro y Coyhaique. Son zonas de actividad sísmica relevante. Para un sistema
-  <em>safety-critical</em> esto constituye un falso negativo <em>estructural</em>: lo produce el diseño
-  y no un fallo, así que ninguna mejora de disponibilidad lo corrige.</p>
-</div>
-
-<p class="nota">La figura 2 proyecta la cobertura sobre la latitud, lo que es una aproximación: el
-radio de 500 km también deja descubierto territorio en el eje este-oeste, sobre todo en la zona de
-subducción frente a la costa, donde se origina buena parte de la sismicidad. Las distancias de la
-tabla 7, en cambio, son geodésicas exactas.</p>
-
-<p>Este hallazgo matiza la evaluación de la decisión ADR-03. La cobertura del sistema quedó
-determinada por dónde se instalaron los suscriptores, sin que ninguna decisión examinara el resultado.
-La propuesta ADR-15 lo aborda de frente.</p>
-
-<!-- ======================= 7 ======================= -->
-<h2>7. Decisiones levantadas</h2>
-
-<p>Se levantan nueve decisiones vigentes. Las seis primeras son decisiones explícitas, legibles
-directamente en la estructura del diagrama. Las tres últimas son <em>decisiones implícitas</em>: el
-diagrama no representa mecanismo alguno de seguridad, de redundancia ni de monitoreo, y conforme a la
-regla de alcance de §1.2 esa ausencia se registra como una decisión tomada por omisión. Cada ADR
-sigue la plantilla de Nygard (título, contexto, decisión, status y consecuencias) y se cierra con el
-veredicto de la escala DCAR.</p>
+<p>ADR-01 a ADR-06 se leen directamente en el diagrama; ADR-07 a ADR-09 son implícitas (ausencias).
+<span class="pos">+</span> apoya, <span class="neg">−</span> pone en riesgo, <span class="neu">○</span> abierto.</p>
 
 <div class="adr ok">
   <h3><span class="id">ADR-01</span>Difusión de eventos mediante publish/subscribe con intermediario</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>Un detector debe avisar simultáneamente a varios destinos regionales cuyo número y ubicación
-    pueden cambiar en el tiempo. Resolverlo con llamadas punto a punto obligaría al emisor a conocer
-    y mantener la lista de receptores y a tratar sus fallos uno por uno.</dd>
+    <dd>Un detector debe avisar a varias regiones cuyo número puede cambiar.</dd>
     <dt>Decisión</dt>
-    <dd>Interponer un componente <em>Messaging System</em> entre <em>Notificador Sismos</em>
-    («publisher») y los cinco suscriptores. El notificador publica una vez; el broker distribuye.</dd>
+    <dd>El <em>Notificador Sismos</em> publica una vez en el <em>Messaging System</em>, que distribuye
+    a los cinco suscriptores.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> El publisher desconoce a los suscriptores: agregar o retirar una
-      región no lo modifica. Apoya C3 en su dimensión de escalabilidad del número de receptores.</li>
-      <li><span class="pos">+</span> El costo de publicación para el emisor es constante respecto del
-      número de suscriptores.</li>
-      <li><span class="pos">+</span> Aísla temporalmente a emisor y receptores: un suscriptor lento no
-      frena la publicación.</li>
-      <li><span class="neg">−</span> Concentra en un componente toda la difusión. Al existir una sola
-      instancia (ADR-08), se convierte en punto único de fallo de la ruta crítica.</li>
-      <li><span class="neu">○</span> La semántica de entrega (<em>at-most-once</em> frente a
-      <em>at-least-once</em>, con o sin persistencia) no está fijada por el diagrama; es un punto de
-      sensibilidad abierto (SP-07).</li>
+      <li><span class="pos">+</span> El publisher no conoce a los suscriptores: agregar regiones no lo
+      modifica (C3).</li>
+      <li><span class="neg">−</span> El broker, de instancia única, es punto único de fallo (C2).</li>
+      <li><span class="neu">○</span> La semántica de entrega no está definida (SP-07).</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-ok">buena</span> El patrón es el adecuado para el problema. El riesgo
-    aparece en su realización como instancia única.</dd>
+    <dd><span class="veredicto v-ok">buena</span> El patrón es correcto; el riesgo está en su
+    realización como instancia única.</dd>
   </dl>
 </div>
 
@@ -554,32 +202,22 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-02</span>Evento mínimo con recuperación del detalle bajo demanda</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>El evento debe llegar rápido a cinco regiones y, por la regla de los 500 km, la mayoría de los
-    suscriptores lo descartará. Transportar el detalle completo a todos sería trabajo desperdiciado.</dd>
+    <dd>La mayoría de los suscriptores descartará el evento por la regla de 500 km.</dd>
     <dt>Decisión</dt>
-    <dd>Publicar únicamente la información mínima necesaria para decidir el interés. El suscriptor
-    interesado obtiene el detalle con una llamada al servicio HTTP <em>Datos Sismos</em>.</dd>
+    <dd>Publicar sólo la información mínima; el suscriptor interesado pide el detalle a
+    <em>Datos Sismos</em> por HTTP.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Mensajes pequeños y menor carga sobre el broker y los enlaces
-      hacia las cinco regiones.</li>
-      <li><span class="pos">+</span> El detalle no se duplica en el bus y mantiene una sola fuente de
-      verdad.</li>
-      <li><span class="neg">−</span> Introduce un segundo salto, sincrónico y remoto, en la ruta
-      crítica de la alerta. La alerta útil pasa a depender de la disponibilidad y la latencia de
-      <em>Datos Sismos</em>: si el servicio está caído, el suscriptor sabe que hubo un sismo cerca
-      pero no puede completar su función. Incumple E8.</li>
-      <li><span class="neg">−</span> Convierte una difusión en un patrón <em>fan-in</em>: los
-      suscriptores interesados consultan el mismo recurso en el mismo instante, justo cuando el
-      sistema está bajo carga.</li>
-      <li><span class="neg">−</span> Suma la latencia de ida y vuelta de la WAN al tiempo de alerta,
-      que es la magnitud que un sistema de alerta temprana debe minimizar.</li>
+      <li><span class="pos">+</span> Mensajes pequeños, menor carga en broker y enlaces.</li>
+      <li><span class="neg">−</span> Agrega un salto remoto sincrónico a la ruta crítica: si
+      <em>Datos Sismos</em> cae, no hay alerta útil (incumple E8) y se suma latencia WAN.</li>
+      <li><span class="neg">−</span> Provoca <em>fan-in</em> simultáneo sobre el servicio justo después
+      del sismo.</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-mal">debe reconsiderarse</span> La optimización es correcta para un
-    sistema de propósito general, pero sitúa un componente prescindible dentro de la ruta crítica de
-    un sistema <em>safety-critical</em>. Origina R-01.</dd>
+    <dd><span class="veredicto v-mal">debe reconsiderarse</span> Pone un componente accesorio en la
+    ruta crítica (R-01).</dd>
   </dl>
 </div>
 
@@ -587,30 +225,19 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-03</span>Filtrado del interés geográfico en el suscriptor</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>Un sismo interesa a una región sólo si el epicentro está a menos de 500 km. Alguien tiene que
-    evaluar esa condición: el broker al enrutar, o cada suscriptor al recibir.</dd>
+    <dd>Alguien debe evaluar si el epicentro está a menos de 500 km.</dd>
     <dt>Decisión</dt>
-    <dd>Todos los suscriptores reciben todos los eventos y cada uno evalúa localmente la regla del
-    radio contra su propia coordenada.</dd>
+    <dd>Todos reciben todos los eventos y cada suscriptor aplica la regla con su coordenada.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> El broker no necesita conocer geografía: basta una difusión
-      simple, lo que lo mantiene genérico y sustituible.</li>
-      <li><span class="pos">+</span> Autonomía regional. La región no depende del centro para decidir
-      si le concierne, lo que la protege de un error de configuración central.</li>
-      <li><span class="neg">−</span> La regla de negocio queda replicada en cinco componentes. Una
-      divergencia entre implementaciones produce un falso negativo silencioso: una región deja de
-      alertarse y nadie se entera. Choca con C1.</li>
-      <li><span class="neg">−</span> Cada nodo recibe el 100 % del tráfico aunque descarte la mayor
-      parte. El costo crece con <em>N</em> × <em>M</em> (suscriptores × eventos) y afecta a C3.</li>
-      <li><span class="neg">−</span> Cambiar el radio exige modificar y redesplegar cinco
-      componentes, sin garantía de que queden sincronizados.</li>
+      <li><span class="pos">+</span> Broker genérico; la región decide de forma autónoma.</li>
+      <li><span class="neg">−</span> Regla replicada en cinco componentes: una divergencia produce un
+      falso negativo silencioso (C1) y cambiar el radio exige cinco despliegues.</li>
+      <li><span class="neg">−</span> Cada nodo recibe el 100 % del tráfico; crece con <em>N</em> × eventos (C3).</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-med">aceptable</span> La ubicación del filtro es defendible y aporta
-    autonomía. Lo cuestionable es que sea la <em>única</em> barrera y que la regla esté incrustada en
-    cinco lugares. Origina R-03.</dd>
+    <dd><span class="veredicto v-med">aceptable</span> Defendible, pero no debe ser la única barrera (R-03).</dd>
   </dl>
 </div>
 
@@ -618,27 +245,19 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-04</span>Un suscriptor por nodo regional, con una instancia por región</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>Cada ciudad necesita reaccionar localmente ante un sismo cercano, incluso con la conectividad
-    hacia el centro degradada.</dd>
+    <dd>Cada ciudad debe reaccionar localmente ante un sismo cercano.</dd>
     <dt>Decisión</dt>
-    <dd>Desplegar un componente suscriptor en cada uno de los cinco nodos regionales físicos, uno por
-    ciudad.</dd>
+    <dd>Un componente suscriptor en cada uno de los cinco nodos regionales.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Aísla fallos: la caída de un nodo regional no afecta a las demás
-      regiones. Es la táctica de <em>barreras</em> aplicada a la topología, y apoya C3.</li>
-      <li><span class="pos">+</span> Sitúa la decisión donde se ejecuta la acción, reduciendo el
-      camino entre detección y respuesta.</li>
-      <li><span class="neg">−</span> Cada región es un punto único de fallo <em>para su propia
-      población</em>. Sin réplica, la caída del suscriptor deja a esa región sin alerta, y sin
-      monitoreo (ADR-09) el centro no lo detecta.</li>
-      <li><span class="neg">−</span> La cobertura del sistema queda determinada por cinco puntos
-      fijos, lo que produce las brechas de §6.</li>
+      <li><span class="pos">+</span> Aísla fallos entre regiones (táctica de barreras, C3).</li>
+      <li><span class="neg">−</span> Cada región es punto único de fallo para su población.</li>
+      <li><span class="neg">−</span> Cinco puntos fijos con radio de 500 km dejan zonas sin cobertura.</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-med">aceptable</span> La estructura distribuida es acertada; lo que
-    falla es la cardinalidad. Origina R-04 y R-10.</dd>
+    <dd><span class="veredicto v-med">aceptable</span> La distribución es acertada; falla la
+    cardinalidad y la cobertura (R-04, R-10).</dd>
   </dl>
 </div>
 
@@ -646,23 +265,15 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-05</span>Servicio de detalle como endpoint HTTP único y centralizado</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>El detalle del sismo debe estar disponible para los suscriptores que lo soliciten.</dd>
+    <dd>El detalle del sismo debe estar disponible para los suscriptores.</dd>
     <dt>Decisión</dt>
-    <dd>Exponer <em>Datos Sismos</em> como un único componente «http_endpoint» desplegado en el
-    Warning Center, consumido por los cinco suscriptores mediante relaciones «use».</dd>
+    <dd>Un único «http_endpoint» <em>Datos Sismos</em> en el Warning Center, usado por los cinco suscriptores.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Una sola fuente de verdad: la consistencia es trivial y no hay
-      que resolver conflictos de réplica.</li>
-      <li><span class="pos">+</span> Un único punto de administración, respaldo y actualización.</li>
-      <li><span class="neg">−</span> Punto único de fallo compartido por las cinco regiones y, por
-      ADR-02, situado en la ruta crítica.</li>
-      <li><span class="neg">−</span> Concentra el <em>fan-in</em>. La geometría del territorio permite
-      que hasta tres suscriptores consulten simultáneamente por un mismo evento, y ese número crece
-      linealmente con <em>N</em> al escalar. Afecta a C3 y a E6.</li>
-      <li><span class="neg">−</span> Toda consulta atraviesa la WAN desde la región hasta el centro,
-      en el peor momento posible.</li>
+      <li><span class="pos">+</span> Una sola fuente de verdad; consistencia trivial.</li>
+      <li><span class="neg">−</span> Punto único de fallo compartido y, por ADR-02, en la ruta crítica.</li>
+      <li><span class="neg">−</span> Concentra el <em>fan-in</em>, que crece con <em>N</em> (E6).</li>
     </ul></dd>
     <dt>Veredicto</dt>
     <dd><span class="veredicto v-mal">debe reconsiderarse</span> Origina R-01 y R-05.</dd>
@@ -673,28 +284,19 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-06</span>Co-localización del plano central en el emplazamiento Warning Center</h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>Los tres componentes no regionales deben desplegarse en algún lugar físico. El diagrama los
-    sitúa en nodos rotulados <em>Warning Center</em>.</dd>
+    <dd>Los componentes centrales deben desplegarse en algún sitio físico.</dd>
     <dt>Decisión</dt>
-    <dd>Concentrar <em>Notificador Sismos</em>, <em>Messaging System</em> y <em>Datos Sismos</em> en
-    el emplazamiento Warning Center.</dd>
+    <dd>Notificador, mensajería y <em>Datos Sismos</em> en un mismo emplazamiento.</dd>
     <dt>Status</dt><dd>Aceptada e implementada.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Latencia mínima entre componentes centrales y operación sencilla:
-      un solo sitio que administrar, asegurar y respaldar.</li>
-      <li><span class="neg">−</span> Fallo de causa común. Un corte eléctrico, un incendio, un fallo
-      de red o un sismo en ese emplazamiento dejan sin servicio a todo el sistema, incluidas las cinco
-      regiones intactas.</li>
-      <li><span class="neg">−</span> En un sistema de alerta sísmica el modo de fallo está
-      correlacionado con el fenómeno que el sistema debe anunciar. Incumple E7 de manera directa.</li>
-      <li><span class="neg">−</span> Invalida la hipótesis de independencia de §5.4: cualquier
-      redundancia que se agregue dentro de este sitio rinde muy por debajo de lo que el cálculo
-      ingenuo sugiere.</li>
+      <li><span class="pos">+</span> Baja latencia interna y operación simple.</li>
+      <li><span class="neg">−</span> Fallo de causa común: un corte, incendio o <em>sismo</em> en el
+      sitio deja sin servicio a todo el país, justo cuando se necesita (incumple E7).</li>
+      <li><span class="neg">−</span> Anula la independencia que cualquier redundancia requiere.</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-mal">debe reconsiderarse</span> Es el riesgo de mayor severidad de la
-    evaluación (R-06), porque bloquea simultáneamente C1, C2 y C3.</dd>
+    <dd><span class="veredicto v-mal">debe reconsiderarse</span> Riesgo de mayor severidad (R-06): bloquea C1, C2 y C3.</dd>
   </dl>
 </div>
 
@@ -702,30 +304,20 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-07</span>Comunicación sobre HTTP sin mecanismos de seguridad <span class="nota">(implícita)</span></h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>El tráfico cruza desde cinco emplazamientos remotos hacia el centro. Los stakeholders declaran
-    preocupación por atacantes externos <em>e internos</em>.</dd>
+    <dd>El tráfico cruza la WAN y se teme a atacantes externos e internos.</dd>
     <dt>Decisión</dt>
-    <dd>Exponer el detalle sobre HTTP, según indica el estereotipo «http_endpoint». La arquitectura no
-    incorpora componentes de autenticación, autorización, cifrado, <em>gateway</em> ni cortafuegos, y
-    los enlaces no indican canal protegido.</dd>
-    <dt>Status</dt><dd>Aceptada por omisión: no hay evidencia arquitectónica de decisión en contrario.</dd>
+    <dd>Detalle expuesto sobre HTTP; el diagrama no muestra autenticación, autorización, cifrado ni
+    <em>gateway</em>.</dd>
+    <dt>Status</dt><dd>Aceptada por omisión.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="neg">−</span> <strong>Confidencialidad.</strong> El tráfico entre regiones y
-      centro es observable por cualquiera con acceso al camino de red.</li>
-      <li><span class="neg">−</span> <strong>Integridad y autenticidad.</strong> Nada impide publicar
-      un evento sísmico falso en el bus ni alterar la respuesta de detalle. En un sistema de alerta,
-      una alerta falsa inyectada produce evacuaciones injustificadas y erosiona la confianza que hace
-      efectivas a las alertas verdaderas. Incumple E4 y, por esa vía, C1.</li>
-      <li><span class="neg">−</span> <strong>Autorización.</strong> Cualquier proceso que alcance la
-      red puede suscribirse al bus y recibir el flujo completo de eventos.</li>
-      <li><span class="neg">−</span> <strong>No repudio y <em>accountability</em>.</strong> Sin
-      identidad por componente ni registro de acciones, una acción interna indebida no es atribuible.
-      El <em>concern</em> de atacante interno queda sin ninguna barrera. Incumple E5.</li>
+      <li><span class="neg">−</span> Cualquiera con acceso de red puede inyectar un sismo falso
+      (evacuación injustificada) o leer el flujo de eventos (E4).</li>
+      <li><span class="neg">−</span> Sin identidad por componente no hay no repudio: el atacante
+      interno no tiene barreras (E5).</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-mal">debe reconsiderarse</span> C4 no está atendido por ninguna
-    decisión arquitectónica. Origina R-07 y R-08.</dd>
+    <dd><span class="veredicto v-mal">debe reconsiderarse</span> C4 no está atendido (R-07, R-08).</dd>
   </dl>
 </div>
 
@@ -733,25 +325,17 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-08</span>Una sola instancia por componente, sin redundancia ni conmutación <span class="nota">(implícita)</span></h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>El objetivo de disponibilidad es 99,9997 % y se declara expectativa de tolerancia a fallos.</dd>
+    <dd>Se exige 99,9997 % de disponibilidad y tolerancia a fallos.</dd>
     <dt>Decisión</dt>
-    <dd>El diagrama representa exactamente una instancia de cada componente y un nodo por
-    emplazamiento. No se representan réplicas, repuestos (<em>hot</em>, <em>warm</em> o <em>cold
-    spares</em>) ni mecanismos de conmutación.</dd>
+    <dd>Una instancia por componente y un nodo por sitio; sin réplicas ni <em>failover</em>.</dd>
     <dt>Status</dt><dd>Aceptada por omisión.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="neg">−</span> La cadena de alerta es una serie de puntos únicos de fallo. Por
-      §5.2 el objetivo C2 exige MTBF del orden de décadas por componente: es inalcanzable.</li>
-      <li><span class="neg">−</span> No hay tolerancia a fallos en ningún sentido operativo: la caída
-      de cualquier elemento detiene su parte del servicio. Incumple E2 y C3.</li>
-      <li><span class="neg">−</span> Tampoco hay margen para mantenimiento no disruptivo. Aunque el
-      enunciado excluye el mantenimiento del cómputo de <em>uptime</em>, cada ventana es un intervalo
-      en que el país queda sin alerta temprana, lo que es inaceptable bajo C1.</li>
+      <li><span class="neg">−</span> Cadena de puntos únicos de fallo en serie: C2 es inalcanzable (§2).</li>
+      <li><span class="neg">−</span> Sin tolerancia a fallos ni mantenimiento sin corte (E2, C3).</li>
     </ul></dd>
     <dt>Veredicto</dt>
-    <dd><span class="veredicto v-mal">debe reconsiderarse</span> Origina R-02, el riesgo que bloquea
-    aritméticamente el cumplimiento de C2.</dd>
+    <dd><span class="veredicto v-mal">debe reconsiderarse</span> Bloquea aritméticamente C2 (R-02).</dd>
   </dl>
 </div>
 
@@ -759,44 +343,33 @@ veredicto de la escala DCAR.</p>
   <h3><span class="id">ADR-09</span>Ausencia de monitoreo, detección de fallos y auditoría <span class="nota">(implícita)</span></h3>
   <dl>
     <dt>Contexto</dt>
-    <dd>El presupuesto de caída es de unos 95 segundos al año, y los stakeholders piden resistencia
-    frente a atacantes internos.</dd>
+    <dd>El presupuesto de caída es ≈ 95 s/año y se teme al atacante interno.</dd>
     <dt>Decisión</dt>
-    <dd>No se incorpora componente observador alguno: ni monitor, ni <em>heartbeat</em>, ni
-    <em>ping/echo</em>, ni <em>watchdog</em>, ni registro de auditoría.</dd>
+    <dd>No hay monitor, <em>heartbeat</em>, <em>watchdog</em> ni registro de auditoría.</dd>
     <dt>Status</dt><dd>Aceptada por omisión.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="neg">−</span> El MTTR queda determinado por la detección humana. Por §5.2 el
-      MTTR admisible es de segundos; el primer incidente consume el presupuesto anual completo.</li>
-      <li><span class="neg">−</span> Un suscriptor caído falla <em>en silencio</em>. Nadie en el
-      centro sabe que una región dejó de ser alertada, y el sistema aparenta funcionar con
-      normalidad. Es el peor modo de fallo posible para un sistema <em>safety-critical</em>: la
-      ausencia de alerta es indistinguible de la ausencia de sismo.</li>
-      <li><span class="neg">−</span> Sin <em>audit trail</em> no hay detección de intrusos, ni
-      atribución, ni análisis posterior a un incidente.</li>
+      <li><span class="neg">−</span> El MTTR depende de la detección humana (minutos u horas, frente
+      a segundos admisibles).</li>
+      <li><span class="neg">−</span> Un suscriptor caído falla en silencio: la falta de alerta es
+      indistinguible de la falta de sismo.</li>
+      <li><span class="neg">−</span> Sin trazabilidad no hay detección de intrusos ni atribución.</li>
     </ul></dd>
     <dt>Veredicto</dt>
     <dd><span class="veredicto v-mal">debe reconsiderarse</span> Origina R-09.</dd>
   </dl>
 </div>
 
-<!-- ======================= 8 ======================= -->
-<h2>8. Decisiones adecuadas y decisiones riesgosas</h2>
-
-<h3>8.1 Matriz de decisiones contra <em>concerns</em></h3>
+<!-- ======================= 4 ======================= -->
+<h2>4. Decisiones adecuadas y decisiones riesgosas</h2>
 
 <table>
-  <caption><strong>Tabla 8.</strong> Efecto de cada decisión vigente sobre los <em>concerns</em>.
-  <span class="pos">+</span> apoya el logro · <span class="neu">○</span> neutro ·
-  <span class="neg">−</span> lo pone en riesgo.</caption>
+  <caption><strong>Tabla 2.</strong> Efecto de cada decisión sobre los <em>concerns</em>
+  (<span class="pos">+</span> apoya · <span class="neu">○</span> neutro · <span class="neg">−</span> pone en riesgo).</caption>
   <thead><tr>
-    <th style="width:9%">Decisión</th><th style="width:36%">Enunciado abreviado</th>
-    <th class="c">C1<br><span class="nota">safety</span></th>
-    <th class="c">C2<br><span class="nota">uptime</span></th>
-    <th class="c">C3<br><span class="nota">escal./tol.</span></th>
-    <th class="c">C4<br><span class="nota">seguridad</span></th>
-    <th style="width:14%" class="c">Veredicto</th>
+    <th style="width:9%">Decisión</th><th style="width:38%">Enunciado</th>
+    <th class="c">C1</th><th class="c">C2</th><th class="c">C3</th><th class="c">C4</th>
+    <th style="width:15%" class="c">Veredicto</th>
   </tr></thead>
   <tbody>
     <tr><td><strong>ADR-01</strong></td><td>Publish/subscribe con intermediario</td>
@@ -829,196 +402,98 @@ veredicto de la escala DCAR.</p>
   </tbody>
 </table>
 
-<h3>8.2 Decisiones adecuadas (no-riesgos)</h3>
-<p>La evaluación reconoce cuatro aciertos que la propuesta de mejora conserva:</p>
+<p><strong>Decisiones adecuadas (no-riesgos).</strong> (NR-01) El pub/sub de ADR-01 desacopla al
+emisor de los receptores, condición para escalar regiones sin rediseño (E6). (NR-02) La distribución
+regional de ADR-04 aísla fallos entre regiones. (NR-03) La verificación local de ADR-03 protege a la
+región de errores de configuración central. (NR-04) Un evento de difusión pequeño (ADR-02) es correcto;
+lo que falla es que no basta para alertar. La propuesta conserva los cuatro.</p>
 
 <table>
-  <caption><strong>Tabla 9.</strong> Decisiones que apoyan el logro de los requisitos.</caption>
-  <thead><tr><th style="width:8%">ID</th><th style="width:22%">Decisión</th><th>Justificación</th></tr></thead>
+  <caption><strong>Tabla 3.</strong> Riesgos identificados, ordenados por severidad.</caption>
+  <thead><tr><th style="width:6%">ID</th><th style="width:27%">Riesgo</th><th style="width:13%">Origen</th>
+    <th>Justificación</th><th style="width:8%" class="c">Sev.</th></tr></thead>
   <tbody>
-    <tr><td><strong>NR-01</strong></td><td>ADR-01: pub/sub con intermediario</td>
-      <td>Desacopla al emisor del conjunto de receptores, que es la condición estructural para que
-      agregar regiones no implique rediseño. Sin esta decisión, el escenario E6 exigiría modificar el
-      notificador en cada incorporación.</td></tr>
-    <tr><td><strong>NR-02</strong></td><td>ADR-04: distribución geográfica de los suscriptores</td>
-      <td>Coloca la capacidad de reacción en la región y evita que el fallo de una regional se
-      propague a las demás. Es la táctica de <em>barreras</em> y la base sobre la que se puede
-      construir la redundancia regional de ADR-14.</td></tr>
-    <tr><td><strong>NR-03</strong></td><td>ADR-03: autonomía de la decisión de interés</td>
-      <td>Que la región decida si un evento le concierne la protege de errores de configuración
-      central y le permite seguir operando si el centro responde de forma anómala. La propuesta
-      ADR-15 mantiene esta verificación local, ahora como segunda barrera.</td></tr>
-    <tr><td><strong>NR-04</strong></td><td>ADR-02: economía del evento de notificación</td>
-      <td>Mantener pequeño el mensaje de difusión es correcto: reduce la carga del broker y la
-      latencia de distribución. Lo que falta corregir es el contenido del evento; ADR-12 conserva la
-      economía y lo completa.</td></tr>
-  </tbody>
-</table>
-
-<h3>8.3 Riesgos identificados</h3>
-
-<table>
-  <caption><strong>Tabla 10.</strong> Riesgos, ordenados por severidad. La severidad combina el impacto
-  sobre los <em>concerns</em> con la probabilidad de materialización.</caption>
-  <thead><tr><th style="width:7%">ID</th><th style="width:25%">Riesgo</th><th style="width:9%">Origen</th>
-    <th>Justificación y evidencia</th><th style="width:9%" class="c">Severidad</th></tr></thead>
-  <tbody>
-    <tr><td><strong>R-06</strong></td><td>Emplazamiento único con fallo correlacionado con la amenaza</td>
-      <td>ADR-06</td>
-      <td>Todo el plano central está en un sitio. Un sismo que afecte a ese sitio deja al país sin
-      alerta temprana justo cuando más se necesita. Además invalida la independencia que cualquier
-      esquema de redundancia requiere (§5.4): con β = 1 % el presupuesto se agota solo. Incumple E7.</td>
+    <tr><td><strong>R-06</strong></td><td>Sitio único, con fallo correlacionado con la amenaza</td><td>ADR-06</td>
+      <td>Un sismo en el Warning Center deja al país sin alerta; además anula la independencia de cualquier réplica. Incumple E7.</td>
       <td class="c neg">Crítica</td></tr>
-    <tr><td><strong>R-02</strong></td><td>Puntos únicos de fallo en serie en toda la cadena</td>
-      <td>ADR-08, ADR-01, ADR-05</td>
-      <td>Cuatro componentes en serie sin réplica. §5.2 demuestra que cumplir C2 exigiría MTBF de
-      entre 13 y 609 años por componente. Con valores plausibles (99,9 % cada uno) el sistema rinde
-      35 h de caída al año: 1 331 veces el presupuesto. Incumple E2 y E3.</td>
+    <tr><td><strong>R-02</strong></td><td>Puntos únicos de fallo en serie</td><td>ADR-08, 01, 05</td>
+      <td>Cumplir C2 exigiría MTBF de décadas por componente; con 99,9 % c/u se obtienen ≈ 35 h/año de caída. Incumple E2 y E3.</td>
       <td class="c neg">Crítica</td></tr>
-    <tr><td><strong>R-01</strong></td><td>El servicio de detalle está en la ruta crítica de la alerta</td>
-      <td>ADR-02, ADR-05</td>
-      <td>Un componente cuya única función es enriquecer información puede impedir que se emita la
-      alerta. Incumple E8.</td>
+    <tr><td><strong>R-01</strong></td><td>Servicio de detalle en la ruta crítica</td><td>ADR-02, 05</td>
+      <td>Un componente que sólo enriquece información impide emitir la alerta. Incumple E8.</td>
       <td class="c neg">Crítica</td></tr>
-    <tr><td><strong>R-07</strong></td><td>Inyección de eventos falsos y escucha del canal</td>
-      <td>ADR-07</td>
-      <td>Sin autenticación del publisher ni firma del evento, un atacante con acceso de red provoca
-      una evacuación masiva injustificada. El daño es físico y la pérdida de confianza degrada la
-      eficacia de las alertas legítimas futuras. Incumple E4.</td>
+    <tr><td><strong>R-07</strong></td><td>Inyección de eventos falsos y escucha</td><td>ADR-07</td>
+      <td>Sin autenticación ni firma, un atacante provoca una evacuación masiva. Incumple E4.</td>
       <td class="c neg">Crítica</td></tr>
-    <tr><td><strong>R-10</strong></td><td>Brechas estructurales de cobertura geográfica</td>
-      <td>ADR-04 + regla de 500 km</td>
-      <td>Antofagasta, Puerto Montt, Castro y Coyhaique quedan fuera del radio de todo suscriptor
-      (tabla 7). Es un falso negativo de diseño, no de fallo: ninguna mejora de disponibilidad lo
-      corrige. Incumple E1 para esas zonas.</td>
+    <tr><td><strong>R-10</strong></td><td>Brechas de cobertura geográfica</td><td>ADR-04 + 500 km</td>
+      <td>Antofagasta, Puerto Montt, Castro y Coyhaique fuera de todo radio. Incumple E1 en esas zonas.</td>
       <td class="c neg">Alta</td></tr>
-    <tr><td><strong>R-09</strong></td><td>MTTR gobernado por detección humana; fallos silenciosos</td>
-      <td>ADR-09</td>
-      <td>El MTTR admisible es de 23,7 s con MTBF de un año. Sin monitoreo es de minutos u horas. Un
-      suscriptor caído no se distingue de un suscriptor sin eventos cercanos.</td>
+    <tr><td><strong>R-09</strong></td><td>MTTR humano y fallos silenciosos</td><td>ADR-09</td>
+      <td>El MTTR admisible es de segundos; sin monitoreo es de minutos u horas.</td>
       <td class="c neg">Alta</td></tr>
-    <tr><td><strong>R-08</strong></td><td>Atacante interno sin barreras ni trazabilidad</td>
-      <td>ADR-07, ADR-09</td>
-      <td>No hay identidad por componente, autorización ni registro de auditoría. El <em>concern</em>
-      C4 menciona explícitamente a los atacantes internos y ninguna decisión vigente lo aborda.
-      Incumple E5.</td>
+    <tr><td><strong>R-08</strong></td><td>Atacante interno sin barreras ni trazabilidad</td><td>ADR-07, 09</td>
+      <td>Sin identidad, autorización ni auditoría ninguna acción interna es atribuible. Incumple E5.</td>
       <td class="c neg">Alta</td></tr>
-    <tr><td><strong>R-04</strong></td><td>Cada región es un punto único de fallo para su población</td>
-      <td>ADR-04, ADR-08</td>
-      <td>Una instancia por región, sin réplica ni detección. La pérdida de un nodo deja a una ciudad
-      sin alerta sin que el sistema lo registre.</td>
+    <tr><td><strong>R-04</strong></td><td>Cada región es punto único de fallo</td><td>ADR-04, 08</td>
+      <td>La caída de un nodo deja a una ciudad sin alerta sin que nadie lo detecte.</td>
       <td class="c neg">Alta</td></tr>
-    <tr><td><strong>R-03</strong></td><td>Regla de interés replicada sin verificación cruzada</td>
-      <td>ADR-03</td>
-      <td>La condición de los 500 km está implementada cinco veces. Una divergencia produce un falso
-      negativo silencioso, y cambiar el radio requiere cinco despliegues coordinados.</td>
+    <tr><td><strong>R-03</strong></td><td>Regla de interés replicada</td><td>ADR-03</td>
+      <td>Cinco implementaciones de la regla: una divergencia es un falso negativo silencioso.</td>
       <td class="c">Media</td></tr>
-    <tr><td><strong>R-05</strong></td><td><em>Fan-in</em> concentrado sobre un endpoint único</td>
-      <td>ADR-05</td>
-      <td>La geometría permite que tres suscriptores consulten a la vez por un mismo evento; con
-      <em>N</em> regiones el pico crece linealmente y se concentra en el instante posterior al sismo.
-      Compromete E6.</td>
+    <tr><td><strong>R-05</strong></td><td><em>Fan-in</em> sobre un endpoint único</td><td>ADR-05</td>
+      <td>Las consultas simultáneas tras un sismo crecen con <em>N</em>. Compromete E6.</td>
       <td class="c">Media</td></tr>
   </tbody>
 </table>
 
-<!-- ======================= 9 ======================= -->
-<h2>9. Puntos de sensibilidad y de <em>trade-off</em></h2>
+<!-- ======================= 5 ======================= -->
+<h2>5. Puntos de sensibilidad y de <em>trade-off</em></h2>
 
-<p>Un <strong>punto de sensibilidad</strong> es una propiedad de uno o más componentes cuya variación
-modifica de forma significativa la respuesta de un atributo de calidad. Un <strong>punto de
-<em>trade-off</em></strong> es un punto de sensibilidad que afecta a dos o más atributos en
-direcciones opuestas, de modo que mejorar uno degrada el otro.</p>
-
-<h3>9.1 Puntos de sensibilidad</h3>
+<p>Un punto de sensibilidad es una propiedad cuya variación cambia significativamente la respuesta de
+un atributo de calidad; es de <em>trade-off</em> si afecta a dos atributos en direcciones opuestas.</p>
 
 <table>
-  <caption><strong>Tabla 11.</strong> Puntos de sensibilidad de la arquitectura evaluada.</caption>
-  <thead><tr><th style="width:7%">ID</th><th style="width:23%">Parámetro sensible</th>
-    <th style="width:15%">Atributo afectado</th><th>Efecto de su variación</th></tr></thead>
+  <caption><strong>Tabla 4.</strong> Puntos de sensibilidad (SP) y de <em>trade-off</em> (TP).</caption>
+  <thead><tr><th style="width:7%">ID</th><th style="width:24%">Parámetro</th>
+    <th style="width:14%">Atributo</th><th>Efecto de su variación</th></tr></thead>
   <tbody>
-    <tr><td><strong>SP-01</strong></td><td>Número de réplicas del <em>Messaging System</em></td>
-      <td>Disponibilidad</td>
-      <td>Con <em>A<sub>c</sub></em> = 99,9 % por instancia: <em>k</em> = 1 da
-      <em>U</em> = 1,0 × 10<sup>−3</sup> (8,8 h/año, incumple); <em>k</em> = 2 da 1,0 × 10<sup>−6</sup>;
-      <em>k</em> = 3 da 1,0 × 10<sup>−9</sup>. Tres órdenes de magnitud por cada réplica añadida: es
-      el parámetro de mayor apalancamiento sobre C2.</td></tr>
-    <tr><td><strong>SP-02</strong></td><td>MTTR de los componentes de la cadena</td>
-      <td>Disponibilidad</td>
-      <td>Entra linealmente en el presupuesto. Con MTBF de un año el MTTR admisible es de 23,7 s; con
-      MTBF de un mes, de 1,9 s. El umbral entre recuperación automática y manual decide el
-      cumplimiento de C2.</td></tr>
-    <tr><td><strong>SP-03</strong></td><td>Grado de independencia entre réplicas (β de causa común)</td>
-      <td>Disponibilidad, <em>safety</em></td>
-      <td>β = 1 % degrada un par redundante 11 veces; β = 10 %, 101 veces (tabla 6). Determina si la
-      redundancia rinde lo que promete, y es el parámetro que convierte a ADR-06 en crítico.</td></tr>
-    <tr><td><strong>SP-04</strong></td><td>Frontera entre evento mínimo y evento autocontenido</td>
-      <td><em>Safety</em>, disponibilidad, rendimiento</td>
-      <td>Define si <em>Datos Sismos</em> pertenece o no a la ruta crítica. Mover un solo campo, la
-      magnitud, a través de esta frontera cambia la respuesta ante E8 de "no se emite alerta" a
-      "se emite alerta degradada".</td></tr>
-    <tr><td><strong>SP-05</strong></td><td>Radio de interés (500 km)</td>
-      <td><em>Safety</em>, rendimiento</td>
-      <td>Reducirlo amplía las brechas de §6 y los falsos negativos; ampliarlo reduce la cobertura sin
-      alertar pero multiplica las consultas al endpoint y los falsos positivos. Hoy es una constante
-      incrustada en cinco componentes, lo que impide ajustarla con seguridad.</td></tr>
-    <tr><td><strong>SP-06</strong></td><td>Número de suscriptores <em>N</em></td>
-      <td>Escalabilidad</td>
-      <td>El <em>fan-in</em> sobre el endpoint único y el tráfico descartado por filtrado local crecen
-      ambos de forma lineal en <em>N</em>. Fija el techo práctico de E6.</td></tr>
-    <tr><td><strong>SP-07</strong></td><td>Semántica de entrega del broker</td>
-      <td><em>Safety</em></td>
-      <td>Con <em>at-most-once</em> y colas no persistentes, un reinicio del broker pierde alertas de
-      forma irrecuperable y silenciosa. Con <em>at-least-once</em> y persistencia se garantiza la
-      entrega a costa de duplicados, que exigen idempotencia en el suscriptor. El diagrama no fija
-      esta propiedad, y de ella depende directamente C1.</td></tr>
-    <tr><td><strong>SP-08</strong></td><td>Existencia de autenticación en el bus</td>
-      <td>Seguridad, <em>safety</em></td>
-      <td>Parámetro binario sin gradaciones: o el bus verifica la identidad del publisher, o cualquier
-      actor con acceso de red puede provocar una evacuación masiva.</td></tr>
+    <tr><td><strong>SP-01</strong></td><td>Número de réplicas del broker</td><td>Disponibilidad</td>
+      <td>Con 99,9 % por instancia: <em>k</em> = 1 → <em>U</em> = 10<sup>−3</sup>; <em>k</em> = 2 →
+      10<sup>−6</sup>; <em>k</em> = 3 → 10<sup>−9</sup>. Mayor palanca sobre C2.</td></tr>
+    <tr><td><strong>SP-02</strong></td><td>MTTR de la cadena</td><td>Disponibilidad</td>
+      <td>Con MTBF de un año el MTTR admisible es 23,7 s: obliga a recuperación automática.</td></tr>
+    <tr><td><strong>SP-03</strong></td><td>Independencia entre réplicas (β)</td><td>Disponibilidad, <em>safety</em></td>
+      <td>β = 1 % degrada un par redundante 11 veces; β = 10 %, 101 veces. Hace crítico a ADR-06.</td></tr>
+    <tr><td><strong>SP-04</strong></td><td>Contenido del evento</td><td><em>Safety</em>, disponibilidad</td>
+      <td>Decide si <em>Datos Sismos</em> está en la ruta crítica: incluir la magnitud cambia E8 de
+      "sin alerta" a "alerta degradada".</td></tr>
+    <tr><td><strong>SP-05</strong></td><td>Radio de interés (500 km)</td><td><em>Safety</em>, rendimiento</td>
+      <td>Menor radio: más zonas sin cobertura; mayor: más consultas y falsos positivos. Hoy está fijo en cinco componentes.</td></tr>
+    <tr><td><strong>SP-06</strong></td><td>Número de suscriptores <em>N</em></td><td>Escalabilidad</td>
+      <td><em>Fan-in</em> y tráfico descartado crecen linealmente con <em>N</em>.</td></tr>
+    <tr><td><strong>SP-07</strong></td><td>Semántica de entrega del broker</td><td><em>Safety</em></td>
+      <td><em>At-most-once</em> sin persistencia pierde alertas en un reinicio; <em>at-least-once</em>
+      exige idempotencia. El diagrama no la fija.</td></tr>
+    <tr><td><strong>SP-08</strong></td><td>Autenticación en el bus</td><td>Seguridad, <em>safety</em></td>
+      <td>Binario: o se verifica al publisher o cualquiera puede emitir una alerta.</td></tr>
+    <tr><td><strong>TP-01</strong></td><td>Evento mínimo vs. autocontenido</td><td colspan="2">
+      Ancho de banda ↔ <em>safety</em> y latencia. Se resuelve a favor de <em>safety</em>: unos bytes
+      más valen menos que una alerta no emitida (ADR-12).</td></tr>
+    <tr><td><strong>TP-02</strong></td><td>Filtro en suscriptor vs. en broker</td><td colspan="2">
+      Simplicidad del broker ↔ tráfico y consistencia de la regla. Se adoptan ambos como doble barrera (ADR-15).</td></tr>
+    <tr><td><strong>TP-03</strong></td><td>Seguridad del canal vs. latencia</td><td colspan="2">
+      mTLS y firma agregan milisegundos y el riesgo de certificados expirados; se acepta con rotación automática (ADR-16).</td></tr>
+    <tr><td><strong>TP-04</strong></td><td>Redundancia vs. costo y duplicados</td><td colspan="2">
+      Más réplicas generan alertas duplicadas; se neutralizan con deduplicación idempotente (ADR-14).</td></tr>
+    <tr><td><strong>TP-05</strong></td><td>Detalle central vs. réplica regional</td><td colspan="2">
+      Consistencia fuerte ↔ disponibilidad ante particiones. El detalle es casi inmutable: se acepta consistencia eventual (ADR-13).</td></tr>
   </tbody>
 </table>
 
-<h3>9.2 Puntos de <em>trade-off</em></h3>
+<!-- ======================= 6 ======================= -->
+<h2>6. Decisiones mejoradas (ADR-10 a ADR-18)</h2>
 
-<table>
-  <caption><strong>Tabla 12.</strong> Puntos de <em>trade-off</em> y resolución propuesta.</caption>
-  <thead><tr><th style="width:7%">ID</th><th style="width:21%"><em>Trade-off</em></th>
-    <th style="width:14%">Mejora</th><th style="width:14%">Degrada</th><th>Resolución adoptada</th></tr></thead>
-  <tbody>
-    <tr><td><strong>TP-01</strong></td><td>Evento mínimo frente a evento autocontenido (SP-04)</td>
-      <td>Ancho de banda, desacoplamiento</td><td><em>Safety</em>, disponibilidad, latencia</td>
-      <td>Resolver a favor de <em>safety</em>: el evento debe transportar lo imprescindible para
-      alertar. El costo en bytes es despreciable frente al de una alerta no emitida (ADR-12).</td></tr>
-    <tr><td><strong>TP-02</strong></td><td>Filtrado en el suscriptor frente a enrutamiento en el broker</td>
-      <td>Simplicidad del broker, autonomía regional</td><td>Tráfico, consistencia de la regla</td>
-      <td>Adoptar ambos: enrutamiento geográfico en el broker como primera barrera y verificación
-      local como segunda, con criterio <em>fail-safe</em> en caso de duda (ADR-15).</td></tr>
-    <tr><td><strong>TP-03</strong></td><td>Seguridad del canal frente a latencia y simplicidad</td>
-      <td>Confidencialidad, integridad, no repudio</td><td>Latencia de la ruta crítica, nuevos modos de fallo</td>
-      <td>Asumir el costo: unos pocos milisegundos de <em>handshake</em> son irrelevantes frente al
-      riesgo R-07. El nuevo modo de fallo que introduce, la expiración de certificados, se mitiga con
-      rotación automatizada y alarma anticipada (ADR-16).</td></tr>
-    <tr><td><strong>TP-04</strong></td><td>Redundancia frente a consistencia y costo</td>
-      <td>Disponibilidad, tolerancia a fallos</td><td>Costo de infraestructura, alertas duplicadas</td>
-      <td>Aceptar los duplicados y neutralizarlos con deduplicación idempotente por identificador de
-      sismo. Para un sistema <em>safety-critical</em>, una alerta repetida es preferible a una alerta
-      ausente (ADR-14).</td></tr>
-    <tr><td><strong>TP-05</strong></td><td>Detalle centralizado frente a réplica regional</td>
-      <td>Consistencia fuerte, administración simple</td><td>Disponibilidad bajo partición de red</td>
-      <td>Replicar con consistencia eventual. El detalle de un sismo es un hecho inmutable una vez
-      registrado, de modo que la ventana de inconsistencia es acotada y sin conflictos de escritura
-      (ADR-13).</td></tr>
-  </tbody>
-</table>
-
-<!-- ======================= 10 ======================= -->
-<h2>10. Decisiones mejoradas propuestas</h2>
-
-<p>Se proponen nueve decisiones que reemplazan a las vigentes comprometidas. Cada una indica qué ADR
-obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.</p>
-
-<div class="fig">
+<div class="fig chica">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 640" width="100%">
 <style>
   .n  { fill:#fff; stroke:#1a1a1a; stroke-width:1.4 }
@@ -1036,36 +511,23 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
     </style>
 <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1a1a1a" stroke-width="1.3"/></marker></defs>
 <path class="n" d="M14,40 L23,31 L353,31 L344,40 Z"/><path class="n" d="M344,40 L353,31 L353,211 L344,220 Z"/><rect class="n" x="14" y="40" width="330" height="180"/><text class="nt" x="179" y="55" text-anchor="middle">Warning Center A (zona centro)</text><rect class="c" x="28" y="66" width="145" height="64" fill="#eaf4ee"/><rect x="158" y="71" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="155" y="73" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="155" y="79" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="35" y="82">&#171;component&#187;</text><text class="st" x="35" y="93">&#171;publisher&#187;</text><text class="cn" x="35" y="106">Notificador</text><text class="cn" x="35" y="117">Sismos (activo)</text><rect class="c" x="185" y="66" width="145" height="64" fill="#eaf4ee"/><rect x="315" y="71" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="312" y="73" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="312" y="79" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="192" y="82">&#171;component&#187;</text><text class="cn" x="192" y="95">Monitor /</text><text class="cn" x="192" y="106">Watchdog</text><rect class="c" x="28" y="140" width="145" height="64" fill="#eaf4ee"/><rect x="158" y="145" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="155" y="147" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="155" y="153" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="35" y="156">&#171;component&#187;</text><text class="cn" x="35" y="169">Nodo de</text><text class="cn" x="35" y="180">mensajer&#237;a</text><rect class="c" x="185" y="140" width="145" height="64" fill="#eaf4ee"/><rect x="315" y="145" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="312" y="147" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="312" y="153" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="192" y="156">&#171;component&#187;</text><text class="st" x="192" y="167">&#171;http_endpoint&#187;</text><text class="cn" x="192" y="180">Datos Sismos</text><text class="cn" x="192" y="191">(r&#233;plica)</text><path class="n" d="M14,250 L23,241 L353,241 L344,250 Z"/><path class="n" d="M344,250 L353,241 L353,421 L344,430 Z"/><rect class="n" x="14" y="250" width="330" height="180"/><text class="nt" x="179" y="265" text-anchor="middle">Warning Center B (zona sur)</text><rect class="c" x="28" y="276" width="145" height="64" fill="#eaf4ee"/><rect x="158" y="281" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="155" y="283" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="155" y="289" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="35" y="292">&#171;component&#187;</text><text class="st" x="35" y="303">&#171;publisher&#187;</text><text class="cn" x="35" y="316">Notificador</text><text class="cn" x="35" y="327">Sismos (activo)</text><rect class="c" x="185" y="276" width="145" height="64" fill="#eaf4ee"/><rect x="315" y="281" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="312" y="283" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="312" y="289" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="192" y="292">&#171;component&#187;</text><text class="cn" x="192" y="305">Monitor /</text><text class="cn" x="192" y="316">Watchdog</text><rect class="c" x="28" y="350" width="145" height="64" fill="#eaf4ee"/><rect x="158" y="355" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="155" y="357" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="155" y="363" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="35" y="366">&#171;component&#187;</text><text class="cn" x="35" y="379">Nodo de</text><text class="cn" x="35" y="390">mensajer&#237;a</text><rect class="c" x="185" y="350" width="145" height="64" fill="#eaf4ee"/><rect x="315" y="355" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="312" y="357" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="312" y="363" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="192" y="366">&#171;component&#187;</text><text class="st" x="192" y="377">&#171;http_endpoint&#187;</text><text class="cn" x="192" y="390">Datos Sismos</text><text class="cn" x="192" y="401">(r&#233;plica)</text><path class="n" d="M14,460 L23,451 L353,451 L344,460 Z"/><path class="n" d="M344,460 L353,451 L353,571 L344,580 Z"/><rect class="n" x="14" y="460" width="330" height="120"/><text class="nt" x="179" y="475" text-anchor="middle">Sitio &#225;rbitro (tercera zona)</text><rect class="c" x="28" y="486" width="145" height="64" fill="#eaf4ee"/><rect x="158" y="491" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="155" y="493" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="155" y="499" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="35" y="502">&#171;component&#187;</text><text class="cn" x="35" y="515">Nodo de</text><text class="cn" x="35" y="526">mensajer&#237;a</text><rect class="c" x="185" y="486" width="145" height="64" fill="#eaf4ee"/><rect x="315" y="491" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="312" y="493" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="312" y="499" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="192" y="502">&#171;component&#187;</text><text class="cn" x="192" y="515">Registro de</text><text class="cn" x="192" y="526">auditor&#237;a</text><rect class="q" x="4" y="130" width="188" height="430"/><text class="qt" x="98" y="596" text-anchor="middle">Cl&#250;ster de mensajer&#237;a (qu&#243;rum,</text><text class="qt" x="98" y="608" text-anchor="middle">colas replicadas y persistentes)</text><path class="n" d="M470,40 L479,31 L919,31 L910,40 Z"/><path class="n" d="M910,40 L919,31 L919,321 L910,330 Z"/><rect class="n" x="470" y="40" width="440" height="290"/><text class="nt" x="690" y="55" text-anchor="middle">Nodo Regional k  (uno por regi&#243;n, k = 1..N)</text><rect class="c" x="490" y="70" width="195" height="70" fill="#eaf4ee"/><rect x="670" y="75" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="667" y="77" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="667" y="83" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="497" y="86">&#171;component&#187;</text><text class="st" x="497" y="97">&#171;subscriber&#187;</text><text class="cn" x="497" y="110">Suscriptor k-A</text><text class="cn" x="497" y="121">(r&#233;plica activa)</text><rect class="c" x="697" y="70" width="195" height="70" fill="#eaf4ee"/><rect x="877" y="75" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="874" y="77" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="874" y="83" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="704" y="86">&#171;component&#187;</text><text class="st" x="704" y="97">&#171;subscriber&#187;</text><text class="cn" x="704" y="110">Suscriptor k-B</text><text class="cn" x="704" y="121">(r&#233;plica activa)</text><rect class="c" x="490" y="152" width="195" height="70" fill="#eaf4ee"/><rect x="670" y="157" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="667" y="159" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="667" y="165" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="497" y="168">&#171;component&#187;</text><text class="st" x="497" y="179">&#171;http_endpoint&#187;</text><text class="cn" x="497" y="192">Cach&#233; / r&#233;plica</text><text class="cn" x="497" y="203">local de sismos</text><rect class="c" x="697" y="152" width="195" height="70" fill="#eaf4ee"/><rect x="877" y="157" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="874" y="159" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="874" y="165" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="704" y="168">&#171;component&#187;</text><text class="cn" x="704" y="181">Agente de</text><text class="cn" x="704" y="192">monitoreo</text><rect class="c" x="490" y="234" width="402" height="72" fill="#eaf4ee"/><rect x="877" y="239" width="11" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><rect x="874" y="241" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><rect x="874" y="247" width="5" height="3" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text class="st" x="497" y="250">&#171;component&#187;</text><text class="cn" x="497" y="263">Deduplicaci&#243;n por id de sismo + verificaci&#243;n local del radio de inter&#233;s</text><path class="lk" d="M352,200 C410,200 410,120 470,120" marker-end="url(#fl)"/><path class="lk" d="M352,330 C410,330 410,130 470,130" marker-end="url(#fl)"/><text class="sec" x="378" y="172">mTLS +</text><text class="sec" x="378" y="184">evento firmado</text><path class="us" d="M352,300 C410,300 410,190 470,190" marker-end="url(#fo)"/><text class="sec" x="372" y="232">replicaci&#243;n as&#237;ncrona</text><text class="sec" x="372" y="244">del detalle (fuera de</text><text class="sec" x="372" y="256">la ruta de alerta)</text><path class="us" d="M352,490 C410,490 420,290 470,290" marker-end="url(#fo)"/><text class="sec" x="372" y="330">heartbeat / ping-echo</text><text class="sec" x="372" y="342">+ audit trail</text><rect x="470" y="530" width="440" height="78" fill="#eaf4ee" stroke="#1f6f43" stroke-width="1" rx="4"/><text class="qt" x="484" y="550">Ruta cr&#237;tica de alerta: publisher &#8594; cl&#250;ster &#8594; suscriptor.</text><text class="qt" x="484" y="566">El servicio de detalle sale de esa ruta: una ca&#237;da de &#171;Datos</text><text class="qt" x="484" y="582">Sismos&#187; degrada el enriquecimiento, no la emisi&#243;n de la alerta</text><text class="qt" x="484" y="598">(degradaci&#243;n planificada).</text></svg>
-  <div class="pie"><strong>Figura 3.</strong> Arquitectura propuesta. El plano central pasa a dos
-  emplazamientos activos en zonas geográficas distintas, más un tercer sitio árbitro que aporta el
-  quórum del clúster de mensajería. Cada nodo regional incorpora réplicas de suscriptor con
-  deduplicación y una réplica local del detalle. El servicio de detalle queda fuera de la ruta
-  crítica de la alerta.</div>
+  <div class="pie"><strong>Figura 2.</strong> Arquitectura propuesta: plano central activo-activo en
+  dos zonas más un sitio árbitro; suscriptores redundantes y réplica local del detalle en cada región;
+  el servicio de detalle queda fuera de la ruta crítica.</div>
 </div>
 
 <div class="adr nueva">
   <h3><span class="id">ADR-10</span>Clúster de mensajería replicado con quórum sobre tres emplazamientos</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>El broker es un punto único de fallo en serie (R-02) y SP-01 muestra que cada réplica mejora
-    su indisponibilidad en tres órdenes de magnitud.</dd>
+    <dt>Contexto</dt><dd>Broker de instancia única (R-02, SP-01) y entrega indefinida (SP-07).</dd>
     <dt>Decisión</dt>
-    <dd>Desplegar el <em>Messaging System</em> como un clúster de tres nodos repartidos en tres
-    emplazamientos distintos, con colas replicadas y persistentes, y escritura confirmada por quórum
-    (2 de 3). Fijar explícitamente la semántica de entrega en <em>at-least-once</em>, que SP-07
-    señalaba como indefinida.</dd>
-    <dt>Status</dt><dd>Propuesta. Obsoleta la realización de instancia única de ADR-01; ADR-01 se
-    mantiene vigente en cuanto al patrón.</dd>
+    <dd>Clúster de tres nodos en tres sitios, colas persistentes y replicadas, escritura por quórum
+    (2 de 3) y entrega <em>at-least-once</em>.</dd>
+    <dt>Status</dt><dd>Propuesta. Reemplaza la realización de instancia única de ADR-01 (el patrón se mantiene).</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> <em>U</em><sub>etapa</sub> = 10<sup>−9</sup> con réplicas al
-      99,9 %, dentro del presupuesto con holgura. Cierra parcialmente R-02.</li>
-      <li><span class="pos">+</span> La persistencia elimina la pérdida silenciosa de alertas en un
-      reinicio, y resuelve SP-07 en favor de C1.</li>
-      <li><span class="neg">−</span> <em>At-least-once</em> introduce duplicados, que obligan a
-      idempotencia en el consumidor (resuelto por ADR-14).</li>
-      <li><span class="neg">−</span> La confirmación por quórum agrega latencia de red entre sitios y
-      triplica el costo de infraestructura del bus.</li>
+      <li><span class="pos">+</span> <em>U</em> de la etapa ≈ 10<sup>−9</sup>; no se pierden alertas en un reinicio.</li>
+      <li><span class="neg">−</span> Duplicados (resueltos por ADR-14), latencia entre sitios y triple costo.</li>
     </ul></dd>
   </dl>
 </div>
@@ -1073,26 +535,16 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-11</span>Plano central activo-activo en dos zonas geográficas distantes</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>R-06 es el riesgo crítico: el sitio único concentra el fallo y anula la independencia de
-    cualquier redundancia (SP-03).</dd>
+    <dt>Contexto</dt><dd>R-06: un sitio único anula la independencia de toda redundancia (SP-03).</dd>
     <dt>Decisión</dt>
-    <dd>Desplegar el plano central en dos emplazamientos activos situados en zonas sísmicas distintas
-    y con suministro eléctrico y proveedores de red independientes. Ambos notificadores operan en
-    modo activo, con el mismo identificador de evento para que las publicaciones duplicadas sean
-    deduplicables. Un tercer sitio aloja únicamente el nodo árbitro del clúster y el registro de
-    auditoría.</dd>
+    <dd>Dos sitios activos en zonas sísmicas distintas, con energía y red independientes; un tercer
+    sitio aloja el árbitro del clúster y la auditoría. Ambos notificadores usan el mismo
+    identificador de evento.</dd>
     <dt>Status</dt><dd>Propuesta. Obsoleta ADR-06.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Reduce β a un valor próximo a cero y habilita las ganancias
-      calculadas en §5.4. Sin esta decisión, ADR-10 y ADR-14 no rinden lo que prometen.</li>
-      <li><span class="pos">+</span> Satisface E7: la pérdida de un emplazamiento degrada la
-      capacidad, no el servicio.</li>
-      <li><span class="neg">−</span> Duplica el costo de operación del plano central y exige
-      coordinación entre sitios.</li>
-      <li><span class="neg">−</span> La operación activo-activo del notificador puede emitir el mismo
-      sismo dos veces; se resuelve con el identificador compartido y ADR-14.</li>
+      <li><span class="pos">+</span> β ≈ 0: habilita la ganancia de ADR-10 y ADR-14. Satisface E7.</li>
+      <li><span class="neg">−</span> Duplica el costo del plano central y puede publicar dos veces el mismo sismo.</li>
     </ul></dd>
   </dl>
 </div>
@@ -1100,28 +552,16 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-12</span>Evento autocontenido para la alerta y detalle sólo para enriquecimiento</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>R-01: un componente accesorio bloquea la función esencial. SP-04 identifica la frontera
-    evento/consulta como el punto de mayor apalancamiento del diseño.</dd>
+    <dt>Contexto</dt><dd>R-01: un componente accesorio bloquea la alerta (SP-04).</dd>
     <dt>Decisión</dt>
-    <dd>Redefinir el evento publicado para que contenga todo lo necesario para emitir una alerta:
-    identificador, latitud, longitud, profundidad, magnitud, instante de origen y versión del esquema.
-    La consulta a <em>Datos Sismos</em> se conserva, pero pasa a ser posterior a la alerta y
-    opcional, destinada a enriquecer la información (referencia geográfica, intensidades estimadas,
-    revisiones del cálculo).</dd>
-    <dt>Status</dt><dd>Propuesta. Obsoleta ADR-02; preserva NR-04.</dd>
+    <dd>El evento incluye id, latitud, longitud, profundidad, magnitud, hora y versión de esquema. La
+    consulta del detalle pasa a ser opcional y posterior a la alerta.</dd>
+    <dt>Status</dt><dd>Propuesta. Obsoleta ADR-02; conserva NR-04.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Saca a <em>Datos Sismos</em> de la ruta crítica. La cadena de
-      alerta pasa de cuatro a tres elementos en serie, lo que relaja el presupuesto por etapa en un
-      33 %. Satisface E8 mediante degradación planificada.</li>
-      <li><span class="pos">+</span> Elimina un viaje de ida y vuelta por la WAN del tiempo de alerta,
-      que es la magnitud crítica de un sistema de alerta temprana.</li>
-      <li><span class="pos">+</span> Suprime el <em>fan-in</em> sincrónico del instante posterior al
-      sismo y cierra R-05.</li>
-      <li><span class="neg">−</span> Aumenta el tamaño del mensaje en unas pocas decenas de bytes y
-      acopla ligeramente a publisher y suscriptores mediante el esquema del evento; el campo de
-      versión acota ese acoplamiento.</li>
+      <li><span class="pos">+</span> La cadena crítica baja de cuatro a tres etapas; se elimina un viaje
+      WAN y el <em>fan-in</em>. Satisface E8.</li>
+      <li><span class="neg">−</span> Mensajes algo mayores y acoplamiento al esquema, acotado por su versión.</li>
     </ul></dd>
   </dl>
 </div>
@@ -1129,25 +569,15 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-13</span>Réplica local de solo lectura del detalle en cada nodo regional</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>Aun fuera de la ruta crítica, el enriquecimiento sigue dependiendo de un endpoint remoto
-    único (R-01, R-05, TP-05).</dd>
+    <dt>Contexto</dt><dd>El enriquecimiento sigue dependiendo de un endpoint remoto único (R-05, TP-05).</dd>
     <dt>Decisión</dt>
-    <dd>Replicar <em>Datos Sismos</em> en cada nodo regional como copia de solo lectura, alimentada
-    por replicación asíncrona desde los sitios centrales. El suscriptor consulta siempre su réplica
-    local; las llamadas remotas quedan protegidas por <em>circuit breaker</em>, reintentos con
-    retroceso exponencial y límite de intentos.</dd>
+    <dd>Copia de solo lectura de <em>Datos Sismos</em> en cada región, con replicación asíncrona; las
+    llamadas remotas usan <em>circuit breaker</em> y reintentos con retroceso.</dd>
     <dt>Status</dt><dd>Propuesta. Obsoleta ADR-05.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Elimina la dependencia de la WAN en el enriquecimiento y el
-      cuello de botella de <em>fan-in</em>. El sistema escala en <em>N</em> sin degradar E6.</li>
-      <li><span class="pos">+</span> Una partición de red degrada la frescura del detalle, no su
-      disponibilidad.</li>
-      <li><span class="neg">−</span> Consistencia eventual: una revisión de magnitud puede tardar en
-      propagarse. Aceptable porque el registro de un sismo es inmutable salvo revisión, sin escrituras
-      concurrentes ni conflictos.</li>
-      <li><span class="neg">−</span> Multiplica por <em>N</em> el almacenamiento del detalle.</li>
+      <li><span class="pos">+</span> Sin dependencia de la WAN ni cuello de botella; escala con <em>N</em> (E6).</li>
+      <li><span class="neg">−</span> Consistencia eventual y almacenamiento multiplicado por <em>N</em>.</li>
     </ul></dd>
   </dl>
 </div>
@@ -1155,25 +585,15 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-14</span>Suscriptores redundantes por región con deduplicación idempotente</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>R-04: cada región es un punto único de fallo para su población. Además, ADR-10 y ADR-11
-    introducen duplicados que alguien debe absorber (TP-04).</dd>
+    <dt>Contexto</dt><dd>R-04, y los duplicados que introducen ADR-10 y ADR-11 (TP-04).</dd>
     <dt>Decisión</dt>
-    <dd>Desplegar al menos dos instancias activas del suscriptor en cada nodo regional, sobre hardware
-    y alimentación independientes. Toda alerta se emite a través de un paso de deduplicación por
-    identificador de sismo, de modo que el procesamiento sea idempotente y un evento recibido
-    <em>n</em> veces produzca exactamente una alerta.</dd>
-    <dt>Status</dt><dd>Propuesta. Obsoleta la cardinalidad de ADR-04; preserva NR-02.</dd>
+    <dd>Al menos dos suscriptores activos por región, en hardware independiente, con deduplicación por
+    id de sismo: un evento recibido <em>n</em> veces produce una sola alerta.</dd>
+    <dt>Status</dt><dd>Propuesta. Obsoleta la cardinalidad de ADR-04; conserva NR-02.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> <em>U</em> de la etapa regional baja a 10<sup>−6</sup>. Junto con
-      ADR-10 y ADR-11, cierra R-02 y R-04 y satisface E2.</li>
-      <li><span class="pos">+</span> La idempotencia hace seguras las tácticas de reintento y
-      <em>at-least-once</em>, y resuelve TP-04 sin sacrificar disponibilidad.</li>
-      <li><span class="neg">−</span> Duplica el costo por región y exige coordinación entre réplicas
-      para la emisión.</li>
-      <li><span class="neu">○</span> El estado de deduplicación requiere una ventana temporal acotada,
-      no un almacenamiento permanente.</li>
+      <li><span class="pos">+</span> <em>U</em> regional ≈ 10<sup>−6</sup>; cierra R-02 y R-04 (E2).</li>
+      <li><span class="neg">−</span> Duplica el costo por región.</li>
     </ul></dd>
   </dl>
 </div>
@@ -1181,30 +601,16 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-15</span>Enrutamiento geográfico en el broker con verificación local y cobertura revisada</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>R-03 (regla replicada cinco veces) y R-10 (brechas de cobertura de §6), junto con el
-    <em>trade-off</em> TP-02.</dd>
+    <dt>Contexto</dt><dd>R-03 (regla replicada) y R-10 (zonas sin cobertura); TP-02.</dd>
     <dt>Decisión</dt>
-    <dd>Tres medidas complementarias. Primera, el broker enruta por zona geográfica (por ejemplo
-    mediante <em>geohash</em> del epicentro), de modo que cada suscriptor reciba sólo lo plausible.
-    Segunda, el suscriptor mantiene su verificación local como segunda barrera, con criterio
-    <em>fail-safe</em>: ante duda o metadato ausente, procesa el evento en lugar de descartarlo.
-    Tercera, el radio de interés deja de estar incrustado en el código y pasa a ser configuración
-    versionada y distribuida desde una fuente única, previa revisión explícita de la cobertura
-    territorial, que debe incorporar suscriptores en las zonas identificadas en la tabla 7.</dd>
-    <dt>Status</dt><dd>Propuesta. Obsoleta ADR-03; preserva NR-03.</dd>
+    <dd>El broker enruta por zona del epicentro; el suscriptor mantiene la verificación local con
+    criterio <em>fail-safe</em> (ante duda, alerta). El radio pasa a configuración centralizada y
+    versionada, y se agregan suscriptores en las zonas descubiertas.</dd>
+    <dt>Status</dt><dd>Propuesta. Obsoleta ADR-03; conserva NR-03.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Defensa en profundidad: un fallo del enrutamiento no produce
-      falso negativo porque la verificación local lo respalda, y viceversa. Cierra R-03.</li>
-      <li><span class="pos">+</span> Cambiar el radio pasa a ser una operación de configuración
-      auditable y atómica, en vez de cinco despliegues coordinados.</li>
-      <li><span class="pos">+</span> La revisión de cobertura cierra R-10, que ninguna otra decisión
-      aborda.</li>
-      <li><span class="neg">−</span> El broker deja de ser genérico: incorpora conocimiento del
-      dominio y se vuelve más difícil de sustituir.</li>
-      <li><span class="neg">−</span> El criterio <em>fail-safe</em> aumenta los falsos positivos, que
-      son el error preferible en un sistema <em>safety-critical</em>.</li>
+      <li><span class="pos">+</span> Doble barrera contra falsos negativos; cambiar el radio es un solo cambio auditable; cierra R-10.</li>
+      <li><span class="neg">−</span> El broker deja de ser genérico; aumentan los falsos positivos (el error preferible).</li>
     </ul></dd>
   </dl>
 </div>
@@ -1212,26 +618,15 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-16</span>mTLS extremo a extremo con identidad por componente y eventos firmados</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>R-07: cualquier actor con acceso de red puede inyectar un sismo falso o escuchar el tráfico.
-    SP-08 marca este parámetro como binario.</dd>
+    <dt>Contexto</dt><dd>R-07: cualquiera con acceso de red puede inyectar o leer eventos (SP-08).</dd>
     <dt>Decisión</dt>
-    <dd>Cifrar y autenticar mutuamente todos los enlaces mediante TLS con certificados de cliente
-    (mTLS), asignando una identidad de servicio propia a cada componente. Autorizar por identidad con
-    privilegio mínimo: sólo el notificador publica, sólo los suscriptores consumen, sólo las réplicas
-    leen el detalle. Firmar criptográficamente cada evento en origen y verificar la firma en el
-    suscriptor antes de emitir la alerta. Validar y canonicalizar toda entrada.</dd>
+    <dd>mTLS en todos los enlaces, identidad por componente, autorización de mínimo privilegio (sólo el
+    notificador publica) y firma de cada evento en origen, verificada por el suscriptor.</dd>
     <dt>Status</dt><dd>Propuesta. Obsoleta ADR-07.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Cierra R-07 y satisface E4. La firma protege además frente a un
-      broker comprometido, porque la verificación ocurre en el extremo.</li>
-      <li><span class="pos">+</span> La identidad por componente es el prerrequisito del no repudio
-      que ADR-17 necesita.</li>
-      <li><span class="neg">−</span> Añade <em>handshake</em> y verificación de firma a la ruta
-      crítica, del orden de milisegundos (TP-03).</li>
-      <li><span class="neg">−</span> Introduce un modo de fallo nuevo y conocido: un certificado
-      expirado detiene el sistema. Exige rotación automatizada y alarma con antelación suficiente.</li>
+      <li><span class="pos">+</span> Cierra R-07 (E4), incluso con el broker comprometido; habilita el no repudio.</li>
+      <li><span class="neg">−</span> Milisegundos de latencia y riesgo de certificados expirados (rotación automática).</li>
     </ul></dd>
   </dl>
 </div>
@@ -1239,26 +634,16 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-17</span>Registro de auditoría inmutable y detección de anomalías</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>R-08: el <em>concern</em> C4 nombra explícitamente al atacante interno, y ninguna decisión
-    vigente lo atiende. La autenticación de ADR-16 detiene al externo, no al interno legítimo.</dd>
+    <dt>Contexto</dt><dd>R-08: la autenticación detiene al externo, no al interno legítimo.</dd>
     <dt>Decisión</dt>
-    <dd>Registrar en un almacén de solo anexado, alojado en el sitio árbitro y bajo control
-    administrativo separado, toda publicación de evento, toda modificación del detalle, todo cambio de
-    configuración y todo acceso a datos sensibles, con identidad del actor, marca de tiempo y
-    resultado. Añadir detección de anomalías sobre ese flujo: eventos fuera de secuencia temporal,
-    tasas de publicación atípicas, consultas desde identidades inhabituales y límites de tasa por
-    identidad.</dd>
-    <dt>Status</dt><dd>Propuesta. Complementa ADR-16; obsoleta la parte de auditoría de ADR-09.</dd>
+    <dd>Registro de solo anexado, en el sitio árbitro y bajo administración separada, de toda
+    publicación, cambio de datos o configuración y acceso sensible; detección de anomalías y límites de
+    tasa por identidad.</dd>
+    <dt>Status</dt><dd>Propuesta. Obsoleta la parte de auditoría de ADR-09.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Satisface E5 y cierra R-08. La separación administrativa es lo
-      que impide que un interno con privilegios borre su propio rastro.</li>
-      <li><span class="pos">+</span> Habilita el no repudio y el análisis posterior a incidentes.</li>
-      <li><span class="neg">−</span> El registro acumula datos sensibles y se convierte él mismo en un
-      activo que proteger.</li>
-      <li><span class="neg">−</span> La detección de anomalías genera falsos positivos que requieren
-      atención operativa.</li>
+      <li><span class="pos">+</span> Cierra R-08 (E5): un interno no puede borrar su rastro.</li>
+      <li><span class="neg">−</span> El registro es un activo sensible más y las alarmas tienen falsos positivos.</li>
     </ul></dd>
   </dl>
 </div>
@@ -1266,196 +651,60 @@ obsoleta y qué riesgos cierra. La figura 3 muestra la arquitectura resultante.<
 <div class="adr nueva">
   <h3><span class="id">ADR-18</span>Monitoreo activo con <em>heartbeat</em> y conmutación automática</h3>
   <dl>
-    <dt>Contexto</dt>
-    <dd>R-09: el MTTR admisible es de 23,7 s (SP-02), por debajo de cualquier tiempo de reacción
-    humana. Sin monitoreo, un suscriptor caído falla en silencio.</dd>
+    <dt>Contexto</dt><dd>R-09: el MTTR admisible (SP-02) está bajo cualquier reacción humana.</dd>
     <dt>Decisión</dt>
-    <dd>Incorporar un componente monitor en cada sitio central y un agente en cada nodo regional. Cada
-    componente emite <em>heartbeat</em> periódico; el monitor complementa con <em>ping/echo</em> hacia
-    los servicios y verifica condiciones de operación mediante <em>sanity checks</em> sobre el flujo
-    de eventos. Ante ausencia de latido, la conmutación hacia la réplica es automática, sin
-    intervención humana, con objetivo de recuperación de diez segundos. La ausencia de eventos durante
-    una ventana prolongada se trata como sospecha de fallo y dispara una prueba sintética.</dd>
+    <dd>Monitor redundante con <em>heartbeat</em> y <em>ping/echo</em>; conmutación automática a la
+    réplica en &lt; 10 s; pruebas sintéticas periódicas para distinguir "sin sismos" de "caído".</dd>
     <dt>Status</dt><dd>Propuesta. Obsoleta ADR-09.</dd>
     <dt>Consecuencias</dt>
     <dd><ul>
-      <li><span class="pos">+</span> Lleva el MTTR al rango de segundos, que es lo que §5.2 exige para
-      C2. Sin esta decisión, ADR-10, ADR-11 y ADR-14 aportan réplicas que nadie activa a tiempo.</li>
-      <li><span class="pos">+</span> La prueba sintética elimina el fallo silencioso: convierte "no
-      hay sismos" y "estoy caído" en estados distinguibles.</li>
-      <li><span class="neg">−</span> El monitor es un componente más que puede fallar y debe ser
-      redundante; un monitor defectuoso puede provocar conmutaciones innecesarias.</li>
-      <li><span class="neg">−</span> La conmutación automática puede oscilar ante fallos
-      intermitentes; requiere histéresis y límite de conmutaciones por ventana.</li>
+      <li><span class="pos">+</span> MTTR en segundos; sin esta decisión las réplicas no se activan a tiempo.</li>
+      <li><span class="neg">−</span> Riesgo de conmutaciones oscilantes: requiere histéresis.</li>
     </ul></dd>
   </dl>
 </div>
 
-<!-- ======================= 11 ======================= -->
-<h2>11. Verificación de la propuesta</h2>
-
-<h3>11.1 Trazabilidad de riesgos a decisiones</h3>
-
 <table>
-  <caption><strong>Tabla 13.</strong> Cierre de los riesgos identificados.</caption>
-  <thead><tr><th style="width:9%">Riesgo</th><th style="width:30%">Decisiones que lo cierran</th>
-    <th style="width:16%">Decisión obsoletada</th><th>Estado resultante</th></tr></thead>
+  <caption><strong>Tabla 5.</strong> Cierre de riesgos por la propuesta.</caption>
+  <thead><tr><th style="width:12%">Riesgo</th><th style="width:30%">Decisiones que lo cierran</th>
+    <th style="width:22%">Decisión obsoletada</th><th>Escenarios satisfechos</th></tr></thead>
   <tbody>
-    <tr><td><strong>R-06</strong> Crítica</td><td>ADR-11</td><td>ADR-06</td>
-      <td>Cerrado. El plano central queda en dos zonas activas más un árbitro.</td></tr>
-    <tr><td><strong>R-02</strong> Crítica</td><td>ADR-10, ADR-11, ADR-14, ADR-18</td><td>ADR-08</td>
-      <td>Cerrado. Ninguna etapa queda con instancia única (§11.2).</td></tr>
-    <tr><td><strong>R-01</strong> Crítica</td><td>ADR-12, ADR-13</td><td>ADR-02, ADR-05</td>
-      <td>Cerrado. El detalle sale de la ruta crítica y se replica localmente.</td></tr>
-    <tr><td><strong>R-07</strong> Crítica</td><td>ADR-16</td><td>ADR-07</td>
-      <td>Cerrado. mTLS, autorización por identidad y firma de eventos en origen.</td></tr>
-    <tr><td><strong>R-10</strong> Alta</td><td>ADR-15 (revisión de cobertura)</td><td>no aplica</td>
-      <td>Cerrado en lo arquitectónico. Requiere decisión de despliegue sobre las zonas de la tabla 7.</td></tr>
-    <tr><td><strong>R-09</strong> Alta</td><td>ADR-18</td><td>ADR-09</td>
-      <td>Cerrado. MTTR en segundos y pruebas sintéticas contra el fallo silencioso.</td></tr>
-    <tr><td><strong>R-08</strong> Alta</td><td>ADR-17, ADR-16</td><td>ADR-09 (parcial)</td>
-      <td>Cerrado. Auditoría inmutable con control administrativo separado.</td></tr>
-    <tr><td><strong>R-04</strong> Alta</td><td>ADR-14, ADR-18</td><td>ADR-04 (cardinalidad)</td>
-      <td>Cerrado. Réplicas por región con deduplicación y detección.</td></tr>
-    <tr><td><strong>R-03</strong> Media</td><td>ADR-15</td><td>ADR-03</td>
-      <td>Cerrado. Doble barrera y regla externalizada como configuración.</td></tr>
-    <tr><td><strong>R-05</strong> Media</td><td>ADR-12, ADR-13</td><td>ADR-05</td>
-      <td>Cerrado. Sin <em>fan-in</em> sincrónico y con lectura local.</td></tr>
-  </tbody>
-</table>
-
-<h3>11.2 Disponibilidad de la arquitectura propuesta</h3>
-
-<p>Con ADR-12, la cadena crítica se reduce a tres etapas: notificación, mensajería y suscripción
-regional. Suponiendo instancias de disponibilidad individual <em>A<sub>c</sub></em> = 99,9 % y
-réplicas independientes, lo que ADR-11 hace posible:</p>
-
-<table style="width:88%">
-  <caption><strong>Tabla 14.</strong> Presupuesto de indisponibilidad de la arquitectura propuesta.</caption>
-  <thead><tr><th>Etapa de la cadena crítica</th><th class="c">Réplicas (<em>k</em>)</th>
-    <th class="num"><em>A</em> por instancia</th><th class="num"><em>U</em> de la etapa</th></tr></thead>
-  <tbody>
-    <tr><td>Notificador Sismos (ADR-11)</td><td class="c">2 sitios</td><td class="num">99,9 %</td><td class="num">1,0 × 10<sup>−6</sup></td></tr>
-    <tr><td>Clúster de mensajería (ADR-10)</td><td class="c">3 sitios</td><td class="num">99,9 %</td><td class="num">1,0 × 10<sup>−9</sup></td></tr>
-    <tr><td>Suscriptor regional (ADR-14)</td><td class="c">2 por región</td><td class="num">99,9 %</td><td class="num">1,0 × 10<sup>−6</sup></td></tr>
-    <tr><td colspan="3"><strong><em>U</em> de la cadena (suma)</strong></td><td class="num"><strong>2,0 × 10<sup>−6</sup></strong></td></tr>
-    <tr><td colspan="3"><strong>Disponibilidad resultante</strong></td><td class="num"><strong>99,99980 %</strong></td></tr>
-    <tr><td colspan="3">Caída no planificada equivalente</td><td class="num">63,1 s / año</td></tr>
-    <tr><td colspan="3">Presupuesto disponible (C2)</td><td class="num">94,6 s / año</td></tr>
+    <tr><td>R-06</td><td>ADR-11</td><td>ADR-06</td><td>E7</td></tr>
+    <tr><td>R-02, R-04</td><td>ADR-10, 11, 14, 18</td><td>ADR-08, cardinalidad de ADR-04</td><td>E2, E3</td></tr>
+    <tr><td>R-01, R-05</td><td>ADR-12, 13</td><td>ADR-02, ADR-05</td><td>E6, E8</td></tr>
+    <tr><td>R-07, R-08</td><td>ADR-16, 17</td><td>ADR-07, auditoría de ADR-09</td><td>E4, E5</td></tr>
+    <tr><td>R-09</td><td>ADR-18</td><td>ADR-09</td><td>E2</td></tr>
+    <tr><td>R-03, R-10</td><td>ADR-15</td><td>ADR-03</td><td>E1</td></tr>
   </tbody>
 </table>
 
 <div class="caja verde">
-  <p><strong>Resultado 4.</strong> La arquitectura propuesta cumple C2 con un margen cercano al 33 %
-  del presupuesto. El margen es estrecho y depende de dos supuestos que deben verificarse en
-  operación: que cada instancia alcance efectivamente 99,9 % y que la conmutación de ADR-18 ocurra
-  dentro de los diez segundos comprometidos.</p>
-  <p>La holgura no está repartida por igual. Reducir el clúster de mensajería
-  de tres nodos a dos lleva la cadena justo al límite de 3,0 × 10<sup>−6</sup>, sin margen alguno
-  (SP-01). Y si las réplicas no fueran independientes, con β = 1 % la cadena rendiría
-  3,2 × 10<sup>−5</sup>, casi once veces por encima del presupuesto. ADR-11 es la condición de validez
-  de ADR-10.</p>
+  <p><strong>Disponibilidad de la propuesta.</strong> Con ADR-12 la cadena crítica tiene tres etapas.
+  Con instancias al 99,9 % y réplicas independientes (ADR-11): notificador ×2 → 10<sup>−6</sup>;
+  mensajería ×3 → 10<sup>−9</sup>; suscriptor ×2 → 10<sup>−6</sup>. Total <em>U</em> ≈ 2,0 ×
+  10<sup>−6</sup> (99,9998 %, ≈ 63 s/año) frente a 95 s de presupuesto: cumple C2 con margen
+  estrecho, que depende de la independencia entre sitios y de la conmutación automática.</p>
 </div>
 
-<h3>11.3 Cobertura de los escenarios</h3>
+<!-- ======================= 7 ======================= -->
+<h2>7. Conclusiones</h2>
 
-<table>
-  <caption><strong>Tabla 15.</strong> Respuesta de ambas arquitecturas frente a los escenarios de la tabla 3.</caption>
-  <thead><tr><th style="width:6%">Esc.</th><th style="width:36%">Arquitectura actual</th>
-    <th style="width:42%">Arquitectura propuesta</th><th style="width:16%" class="c">Decisiones</th></tr></thead>
-  <tbody>
-    <tr><td><strong>E1</strong></td><td class="neg">Incumple en las zonas sin cobertura (tabla 7); en
-      el resto depende de cinco implementaciones independientes de la regla.</td>
-      <td class="pos">Cumple tras la revisión de cobertura, con doble barrera y criterio
-      <em>fail-safe</em>.</td><td class="c">ADR-15</td></tr>
-    <tr><td><strong>E2</strong></td><td class="neg">Incumple. Cualquier fallo individual detiene su
-      parte del servicio.</td><td class="pos">Cumple. Toda etapa tiene réplica y conmutación
-      automática en menos de 10 s.</td><td class="c">ADR-10, 11, 14, 18</td></tr>
-    <tr><td><strong>E3</strong></td><td class="neg">Incumple por un factor de ~1 331 (§5.3).</td>
-      <td class="pos">Cumple: 63,1 s/año frente a 94,6 s de presupuesto.</td><td class="c">ADR-10, 11, 12, 14</td></tr>
-    <tr><td><strong>E4</strong></td><td class="neg">Incumple. No hay autenticación del publisher.</td>
-      <td class="pos">Cumple. Eventos firmados y verificados en el suscriptor.</td><td class="c">ADR-16</td></tr>
-    <tr><td><strong>E5</strong></td><td class="neg">Incumple. No hay identidad ni registro.</td>
-      <td class="pos">Cumple. Auditoría inmutable con control separado.</td><td class="c">ADR-16, 17</td></tr>
-    <tr><td><strong>E6</strong></td><td class="neg">Incumple. El <em>fan-in</em> y el tráfico
-      descartado crecen linealmente en <em>N</em>.</td>
-      <td class="pos">Cumple. Lectura local y enrutamiento geográfico eliminan ambos efectos.</td>
-      <td class="c">ADR-12, 13, 15</td></tr>
-    <tr><td><strong>E7</strong></td><td class="neg">Incumple. El sitio único detiene todo el
-      sistema.</td><td class="pos">Cumple. Dos sitios activos más árbitro.</td><td class="c">ADR-11</td></tr>
-    <tr><td><strong>E8</strong></td><td class="neg">Incumple. Sin detalle no hay alerta.</td>
-      <td class="pos">Cumple por degradación planificada: la alerta se emite con el evento
-      autocontenido.</td><td class="c">ADR-12, 13</td></tr>
-  </tbody>
-</table>
-
-<h3>11.4 Riesgos residuales</h3>
-<p>La propuesta introduce tres riesgos nuevos que conviene registrar, porque toda decisión paga un
-precio en algún atributo:</p>
-<ul>
-  <li><strong>Complejidad operativa.</strong> Se pasa de ocho componentes a un sistema multi-sitio con
-  clúster de quórum, replicación asíncrona y conmutación automática. La complejidad es en sí misma una
-  fuente de fallos, y el equipo que lo opere necesita capacidades distintas de las actuales.</li>
-  <li><strong>Gestión del ciclo de vida de certificados.</strong> ADR-16 hace que una tarea
-  administrativa rutinaria pase a ser capaz de detener el sistema completo. La rotación automatizada
-  y la alarma anticipada forman parte de la decisión.</li>
-  <li><strong>Oscilación de la conmutación.</strong> ADR-18 puede reaccionar en exceso ante fallos
-  intermitentes o ante una partición de red que aísle al monitor. Requiere histéresis, límite de
-  conmutaciones por ventana y un criterio de quórum para declarar caído a un componente.</li>
-</ul>
-<p>Ninguno de los tres compromete un <em>concern</em> declarado, pero los tres deben entrar en el
-seguimiento de la próxima revisión de arquitectura.</p>
-
-<!-- ======================= 12 ======================= -->
-<h2>12. Conclusiones</h2>
-
-<p>La arquitectura actualmente implementada resuelve bien el problema de distribución que tenía
-delante. La elección de publish/subscribe con intermediario, la distribución geográfica de los
-suscriptores y la economía del evento de notificación son decisiones acertadas que la propuesta
-conserva. El sistema, tal como está, difunde eventos sísmicos de forma desacoplada y eficiente.</p>
-
-<p>Lo que la evaluación muestra es que esa arquitectura fue diseñada para un sistema de distribución
-de eventos, no para un sistema <em>safety-critical</em> con un objetivo de disponibilidad de cinco
-nueves y medio. Las cuatro decisiones que más pesan son estructurales y se refuerzan entre sí: el
-emplazamiento único (ADR-06), la instancia única por componente (ADR-08), la presencia del servicio de
-detalle en la ruta crítica de la alerta (ADR-02 y ADR-05) y la ausencia completa de mecanismos de
-seguridad (ADR-07). De las nueve decisiones levantadas, seis deben reconsiderarse.</p>
-
-<p>El análisis cuantitativo del <em>concern</em> C2 permite ser preciso sobre la magnitud del
-problema: la arquitectura vigente queda a un factor cercano a 1 331 del objetivo de disponibilidad.
-Esa distancia es estructural y no se cierra mejorando la ingeniería de cada componente, de modo que
-ningún <em>tweaking</em> sobre la implementación actual la resuelve.</p>
-
-<p>De los ocho puntos de sensibilidad identificados, dos concentran la capacidad de decisión sobre el
-resultado. El primero es la independencia entre réplicas (SP-03): un acoplamiento del 1 % basta para
-agotar el presupuesto completo, lo que convierte a ADR-11 en la condición de validez de todas las
-demás decisiones de redundancia. El segundo es la frontera entre el evento mínimo y el evento
-autocontenido (SP-04): mover un puñado de campos a través de ella saca un componente entero de la
-ruta crítica y cambia la respuesta ante la caída del servicio de detalle de "no hay alerta" a "hay
-alerta degradada", con el menor costo de toda la propuesta.</p>
-
-<p>Con las nueve decisiones propuestas, la cadena crítica alcanza una indisponibilidad de
-2,0 × 10<sup>−6</sup>, equivalente a 63 segundos de caída al año frente a un presupuesto de 95, y los
-ocho escenarios quedan cubiertos. El margen es estrecho y descansa sobre supuestos que la operación
-debe confirmar. Queda un hallazgo que no se resuelve con arquitectura: las
-brechas de cobertura de la tabla 7 dejan a Antofagasta, Puerto Montt, Castro y Coyhaique fuera del
-alcance de todo suscriptor. Es una decisión de despliegue y de política pública, y ninguna mejora de
-disponibilidad la sustituye.</p>
+<p>La arquitectura vigente resuelve bien la difusión de eventos (pub/sub, distribución regional,
+evento liviano), pero no fue diseñada como sistema <em>safety-critical</em>: de nueve decisiones,
+seis deben reconsiderarse. Los riesgos críticos son el sitio único (ADR-06), la instancia única
+(ADR-08), el servicio de detalle en la ruta crítica (ADR-02/05) y la ausencia de seguridad (ADR-07);
+con ellos C2 queda unas 1 300 veces fuera del objetivo. Los puntos de sensibilidad más influyentes son
+la independencia entre réplicas (SP-03) y el contenido del evento (SP-04). Las nueve decisiones
+propuestas cierran los diez riesgos y llevan la disponibilidad a ≈ 63 s/año de caída. La cobertura de
+Antofagasta, Puerto Montt, Castro y Coyhaique exige además nuevos suscriptores.</p>
 
 <!-- ======================= REFERENCIAS ======================= -->
 <h2>Referencias</h2>
-<ol style="font-size:9.5pt">
-  <li>Bass, L., Clements, P. y Kazman, R. (2022). <em>Software Architecture in Practice</em>
-  (4.ª ed.). Addison-Wesley.</li>
-  <li>Clements, P., Kazman, R. y Klein, M. (2001). <em>Evaluating Software Architectures: Methods and
-  Case Studies</em>. Addison-Wesley.</li>
-  <li>van Heesch, U., Eloranta, V.-P., Avgeriou, P., Koskimies, K. y Harrison, N. (2014).
-  Decision-Centric Architecture Reviews. <em>IEEE Software</em>, 31(1), 69-76.</li>
+<ol style="font-size:8.8pt">
+  <li>Bass, L., Clements, P. y Kazman, R. (2022). <em>Software Architecture in Practice</em> (4.ª ed.). Addison-Wesley.</li>
+  <li>van Heesch, U. et al. (2014). Decision-Centric Architecture Reviews. <em>IEEE Software</em>, 31(1), 69-76.</li>
   <li>Nygard, M. (2011). <em>Documenting Architecture Decisions</em>. Cognitect.</li>
-  <li>ISO/IEC 25010:2023. <em>Systems and software Quality Requirements and Evaluation (SQuaRE) —
-  Product quality model</em>. ISO.</li>
-  <li>Cruz Navea, P. (2026). <em>Evaluación de Arquitecturas de Software</em>, <em>Tácticas
-  Arquitectónicas</em> y <em>Atributos de Calidad</em>. Material del curso INF326, UTFSM.</li>
+  <li>Cruz Navea, P. (2026). Material del curso INF326, UTFSM.</li>
 </ol>
 
 </body>
